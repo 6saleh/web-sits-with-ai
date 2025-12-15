@@ -1,0 +1,75 @@
+{% macro product_card(product) %}
+<div class="product-card">
+    {% if product.get('featured') %}
+        <span class="product-badge">مميز</span>
+    {% endif %}
+    {% if product.get('old_price') %}
+        <span class="product-badge discount">خصم</span>
+    {% endif %}
+
+    <div class="product-image-container">
+        <img src="{{ product.get('image_url', 'https://via.placeholder.com/280x220') }}" 
+             alt="{{ product.get('name', '') }}" class="product-image">
+        <div class="product-actions">
+            <button class="action-btn quick-view" 
+                    hx-get="{{ url_for('product_quick_view', product_id=product['_id']) }}" 
+                    hx-target="#product-modal"
+                    title="عرض سريع">
+                <i class="fas fa-eye"></i>
+            </button>
+            <button class="action-btn add-to-wishlist" title="المفضلة">
+                <i class="far fa-heart"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="product-info">
+        <div class="product-category">{{ product.get('category') }}</div>
+        <h3 class="product-name">
+            <a href="{{ url_for('product_detail', product_id=product['_id']) }}">
+                {{ product.get('name') }}
+            </a>
+        </h3>
+
+        <div class="product-rating">
+            {% for i in range(5) %}
+                {% if i < product.get('rating', 0)|round|int %}
+                    <i class="fas fa-star"></i>
+                {% else %}
+                    <i class="far fa-star"></i>
+                {% endif %}
+            {% endfor %}
+            <span>({{ product.get('rating', 0) }})</span>
+        </div>
+
+        <div class="product-price">
+            {{ "%.2f"|format(product.get('price', 0)) }} 
+            <span class="currency">ريال</span>
+            {% if product.get('old_price') %}
+                <span class="old-price">{{ "%.2f"|format(product['old_price']) }} ريال</span>
+            {% endif %}
+        </div>
+
+        <div class="product-buttons">
+            <a href="{{ url_for('product_detail', product_id=product['_id']) }}" class="btn btn-outline">التفاصيل</a>
+
+            {% if current_user.is_authenticated %}
+                <form method="POST" action="{{ url_for('add_to_cart') }}" class="add-to-cart-form">
+                    <input type="hidden" name="product_id" value="{{ product['_id'] }}">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i>
+                        أضف للسلة
+                    </button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-primary">
+                    <i class="fas fa-shopping-cart"></i>
+                    أضف للسلة
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endmacro %}
+

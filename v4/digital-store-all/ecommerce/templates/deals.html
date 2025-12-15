@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}العروض - متجرنا{% endblock %}
+
+{% from 'macros.html' import product_card %}
+
+{% block content %}
+<!-- Deals Header -->
+<section class="deals-header py-5 text-white" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">العروض الخاصة</h1>
+        <p class="lead">استغل أفضل العروض والخصومات على منتجاتنا المميزة</p>
+    </div>
+</section>
+
+<!-- Deals Products -->
+<section class="deals-products py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for product in products %}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                {{ product_card(product, show_discount=True, show_add_to_cart=True) }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Timer Section -->
+<section class="timer-section py-5 bg-dark text-white text-center">
+    <div class="container">
+        <h2 class="mb-4">ينتهي العرض خلال</h2>
+        <div class="timer d-flex justify-content-center gap-4" id="dealTimer">
+            <div class="timer-block">
+                <span class="timer-number" id="days">00</span>
+                <span class="timer-label">يوم</span>
+            </div>
+            <div class="timer-block">
+                <span class="timer-number" id="hours">00</span>
+                <span class="timer-label">ساعة</span>
+            </div>
+            <div class="timer-block">
+                <span class="timer-number" id="minutes">00</span>
+                <span class="timer-label">دقيقة</span>
+            </div>
+            <div class="timer-block">
+                <span class="timer-number" id="seconds">00</span>
+                <span class="timer-label">ثانية</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Timer functionality
+function updateTimer() {
+    const endTime = new Date().getTime() + (3 * 24 * 60 * 60 * 1000); // 3 أيام من الآن
+    
+    const timer = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = endTime - now;
+        
+        if (distance <= 0) {
+            clearInterval(timer);
+            document.getElementById("dealTimer").innerHTML = "انتهى العرض";
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = String(days).padStart(2, '0');
+        document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+        document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+        document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+    }, 1000);
+}
+
+updateTimer();
+</script>
+{% endblock %}

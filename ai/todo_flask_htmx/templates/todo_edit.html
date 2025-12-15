@@ -1,0 +1,18 @@
+<li class="todo-item" id="todo-{{ todo.id }}">
+    <form style="display: flex; align-items: center; gap: 15px; width: 100%;"
+          hx-post="/update-todo/{{ todo.id }}" 
+          hx-target="#todo-{{ todo.id }}" 
+          hx-swap="outerHTML"
+          hx-on::after-request="htmx.trigger('body', 'todoChanged')">
+        <input type="text" name="todo_text" class="edit-input" value="{{ todo.text }}" required autofocus>
+        <div class="todo-actions">
+            <button type="submit" class="btn btn-save">Save</button>
+            <button type="button" class="btn btn-cancel"
+                    hx-get="/cancel-edit/{{ todo.id }}" 
+                    hx-target="#todo-{{ todo.id }}" 
+                    hx-swap="outerHTML">
+                Cancel
+            </button>
+        </div>
+    </form>
+</li>

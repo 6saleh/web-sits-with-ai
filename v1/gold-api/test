@@ -1,0 +1,27 @@
+admin
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImVtYWlsIjoiYWRtaW5AZXhhbXBsZS5jb20iLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NTMxN
+Tg2NjUsImV4cCI6MTc1Mzc2MzQ2NX0.WcZ8HR8RxpwxMiYxmpum9CNn_rI49-rKHgf88UkL_UU
+
+
+user
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImVtYWlsIjoidXNlckBleGFtcGxlLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzUzMTU4N
+jI3LCJleHAiOjE3NTM3NjM0Mjd9.MbP-eGV0eRlUJ5BMl1vqwbUX1-0rAMGIJO_-MCr_wdo
+
+
+✅ الخطوة 1: إنشاء مستخدم جديد عبر /api/users/register
+نفّذ هذا الأمر:
+
+bash
+Copy
+Edit
+curl -X POST http://localhost:5000/api/users/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Test User",
+    "email": "testuser@example.com",
+    "password": "123456"
+  }'
+
+  for user test 
+    eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImlhdCI6MTc1MzMzMDkyNiwiZXhwIjoxNzUzOTM1NzI2fQ.CRTwr7YDeOBYNwXne7sirU_HQti9czEglrtqVNfFrWI

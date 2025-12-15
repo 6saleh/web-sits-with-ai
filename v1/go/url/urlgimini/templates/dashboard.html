@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - URL Shortener</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Welcome, {{ .username }}!</h2>
+            <button id="logoutButton" class="button-secondary">Logout</button>
+        </div>
+
+        <h3>Create New Short URL</h3>
+        <form id="createUrlForm">
+            <div class="form-group">
+                <label for="originalUrl">Original URL:</label>
+                <input type="url" id="originalUrl" name="originalUrl" required placeholder="e.g., https://example.com">
+                <p class="error-text" id="originalUrlError"></p>
+            </div>
+            <button type="submit">Shorten URL</button>
+        </form>
+        <p id="createUrlMessage" class="message"></p>
+
+        <h3>Your Shortened URLs</h3>
+        <div class="url-controls">
+            <div class="form-group">
+                <input type="text" id="searchUrl" placeholder="Search by original URL or short code">
+                <button id="searchButton" class="button-secondary">Search</button>
+            </div>
+            <div class="form-group">
+                <label for="sortBy">Sort By:</label>
+                <select id="sortBy">
+                    <option value="created_at">Created At</option>
+                    <option value="clicks">Clicks</option>
+                    <option value="original_url">Original URL</option>
+                    <option value="short_code">Short Code</option>
+                </select>
+                <select id="sortOrder">
+                    <option value="DESC">Descending</option>
+                    <option value="ASC">Ascending</option>
+                </select>
+            </div>
+        </div>
+
+        <table id="urlTable">
+            <thead>
+                <tr>
+                    <th>Short URL</th>
+                    <th>Original URL</th>
+                    <th>Clicks</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- URLs will be loaded here by JavaScript -->
+            </tbody>
+        </table>
+        <p id="urlListMessage" class="message"></p>
+
+        <div class="pagination">
+            <button id="prevPage" disabled>&laquo; Previous</button>
+            <span id="pageInfo">Page 1 of 1</span>
+            <button id="nextPage" disabled>Next &raquo;</button>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category_name }} - متجرنا{% endblock %}
+
+{% from 'macros.html' import product_card %}
+
+{% block content %}
+<!-- Category Header -->
+<section class="category-header py-5 bg-light">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+        <div class="col-md-8 mb-3">
+            <h1 class="display-4 fw-bold">{{ category_name }}</h1>
+            <p class="lead">اكتشف مجموعتنا المميزة من منتجات {{ category_name }}</p>
+            <span class="badge bg-secondary">{{ total_products }} منتج</span>
+        </div>
+        <div class="col-md-4 text-center mb-3">
+            <div class="category-icon">
+                {% if category_name == 'إلكترونيات' %}
+                    <i class="fas fa-mobile-alt fa-5x"></i>
+                {% elif category_name == 'ملابس' %}
+                    <i class="fas fa-tshirt fa-5x"></i>
+                {% elif category_name == 'كتب' %}
+                    <i class="fas fa-book fa-5x"></i>
+                {% elif category_name == 'أثاث' %}
+                    <i class="fas fa-couch fa-5x"></i>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filters Section -->
+<section class="filters-section py-4">
+    <div class="container">
+        <div class="row align-items-center g-3">
+            <div class="col-md-6">
+                <h5>تصفية النتائج</h5>
+            </div>
+            <div class="col-md-6 d-flex gap-2">
+                <select class="form-select" name="sort" hx-get="{{ url_for('category_page', category_name=category_name) }}" hx-target="#productsContainer" hx-trigger="change">
+                    <option value="default" {% if sort_by == 'default' %}selected{% endif %}>الترتيب حسب</option>
+                    <option value="price-low" {% if sort_by == 'price-low' %}selected{% endif %}>السعر: من الأقل للأعلى</option>
+                    <option value="price-high" {% if sort_by == 'price-high' %}selected{% endif %}>السعر: من الأعلى للأقل</option>
+                    <option value="rating" {% if sort_by == 'rating' %}selected{% endif %}>التقييم</option>
+                    <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>الأحدث</option>
+                </select>
+
+                <select class="form-select" name="filter" hx-get="{{ url_for('category_page', category_name=category_name) }}" hx-target="#productsContainer" hx-trigger="change">
+                    <option value="all" {% if filter_by == 'all' %}selected{% endif %}>الكل</option>
+                    <option value="featured" {% if filter_by == 'featured' %}selected{% endif %}>المميزة فقط</option>
+                    <option value="on-sale" {% if filter_by == 'on-sale' %}selected{% endif %}>المخفضة فقط</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-12 d-flex align-items-center gap-2">
+                <label>نطاق السعر:</label>
+                <input type="number" name="min_price" placeholder="الحد الأدنى" class="form-control" value="{{ min_price or '' }}" hx-get="{{ url_for('category_page', category_name=category_name) }}" hx-target="#productsContainer" hx-trigger="change" style="max-width: 150px;">
+                <span>إلى</span>
+                <input type="number" name="max_price" placeholder="الحد الأقصى" class="form-control" value="{{ max_price or '' }}" hx-get="{{ url_for('category_page', category_name=category_name) }}" hx-target="#productsContainer" hx-trigger="change" style="max-width: 150px;">
+                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="clearFilters()">
+                    <i class="fas fa-times"></i> مسح الفلاتر
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products in Category -->
+{% if featured_products %}
+<section class="featured-section py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">منتجات مميزة في {{ category_name }}</h2>
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-lg-4 col-md-6">
+                {{ product_card(product, show_discount=True) }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Products Grid -->
+<section class="products-section py-5">
+    <div class="container" id="productsContainer">
+        {% include 'partials/products_grid.html' %}
+    </div>
+</section>
+
+<!-- Quick View Modal -->
+<div class="modal fade" id="quickViewModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="quickViewTitle">تفاصيل المنتج</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="quickViewBody">
+                <!-- المحتوى سيُحمّل ديناميكياً -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function quickView(productId) {
+    fetch(`/product/quick/${productId}`)
+        .then(response => response.text())
+        .then(html => {
+            document.getElementById('quickViewBody').innerHTML = html;
+            const modal = new bootstrap.Modal(document.getElementById('quickViewModal'));
+            modal.show();
+        });
+}
+
+function clearFilters() {
+    window.location.href = "{{ url_for('category_page', category_name=category_name) }}";
+}
+
+// HTMX loading indicator
+document.addEventListener('htmx:beforeRequest', function(evt) {
+    const container = document.getElementById('productsContainer');
+    container.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></div>';
+});
+</script>
+{% endblock %}

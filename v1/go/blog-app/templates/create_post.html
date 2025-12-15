@@ -1,0 +1,51 @@
+<!-- templates/create_post.html - Create post template -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}} - Blog App</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="nav-brand"><a href="/">My Blog</a></h1>
+                <div class="nav-links">
+                    <span>Welcome, {{.username}}!</span>
+                    <a href="/dashboard" class="btn btn-secondary">Dashboard</a>
+                    <form method="POST" action="/logout" style="display: inline;">
+                        <button type="submit" class="btn btn-outline">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="post-form">
+            <h1>Create New Post</h1>
+            
+            {{if .error}}
+                <div class="error">{{.error}}</div>
+            {{end}}
+
+            <form method="POST" action="/create-post">
+                <div class="form-group">
+                    <label for="title">Title:</label>
+                    <input type="text" id="title" name="title" required maxlength="255">
+                </div>
+                <div class="form-group">
+                    <label for="content">Content:</label>
+                    <textarea id="content" name="content" required rows="15" placeholder="Write your blog post content here..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Create Post</button>
+                    <a href="/dashboard" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

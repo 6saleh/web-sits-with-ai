@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المبيعات</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.0/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body>
+    <div style="background:#f7f9fa;min-height:100vh;padding:0;margin:0;">
+        <div style="max-width:900px;margin:40px auto 0 auto;padding:32px 16px;background:#fff;border-radius:12px;box-shadow:0 2px 12px #e0e7ef;">
+            <h2 style="font-size:2rem;color:#2563eb;font-weight:bold;margin-bottom:24px;text-align:center;">قائمة المبيعات</h2>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+                <span style="font-size:1.1rem;color:#555;">عدد المبيعات: <b style="color:#2563eb;">{{ sales|length }}</b></span>
+                <a href="/sales/add" style="background:#2563eb;color:#fff;padding:10px 28px;border-radius:8px;text-decoration:none;font-weight:bold;box-shadow:0 1px 4px #e0e7ef;">إضافة عملية بيع</a>
+            </div>
+            <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;background:#fff;">
+                    <thead>
+                        <tr style="background:#e0e7ef;color:#2563eb;">
+                            <th style="padding:12px 8px;border-bottom:2px solid #e0e7ef;">السيارة</th>
+                            <th style="padding:12px 8px;border-bottom:2px solid #e0e7ef;">العميل</th>
+                            <th style="padding:12px 8px;border-bottom:2px solid #e0e7ef;">التاريخ</th>
+                            <th style="padding:12px 8px;border-bottom:2px solid #e0e7ef;">المبلغ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sale in sales %}
+                        <tr style="border-bottom:1px solid #e0e7ef;">
+                            <td style="padding:10px 8px;">{{ sale.car_id }}</td>
+                            <td style="padding:10px 8px;">{{ sale.customer_id }}</td>
+                            <td style="padding:10px 8px;">{{ sale.sale_date }}</td>
+                            <td style="padding:10px 8px;">{{ sale.amount }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

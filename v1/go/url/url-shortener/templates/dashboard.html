@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome, {{.username}}!</h1>
+        <p><a href="/logout">Logout</a></p>
+
+        <h2>Your Shortened URLs</h2>
+        {{if .error}}
+            <p class="error">{{.error}}</p>
+        {{end}}
+        {{if .urls}}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Short Code</th>
+                        <th>Original URL</th>
+                        <th>Clicks</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{range .urls}}
+                        <tr>
+                            <td><a href="/{{.ShortCode}}" target="_blank">{{.ShortCode}}</a></td>
+                            <td>{{.OriginalURL}}</td>
+                            <td>{{.Clicks}}</td>
+                            <td>{{.CreatedAt.Format "2006-01-02 15:04"}}</td>
+                        </tr>
+                    {{end}}
+                </tbody>
+            </table>
+        {{else}}
+            <p>No URLs shortened yet.</p>
+        {{end}}
+
+        <h3>Shorten a new URL:</h3>
+        <form id="shorten-form">
+            <label for="url-input">Enter URL:</label>
+            <input type="text" id="url-input" placeholder="http://example.com" required>
+            <button type="submit">Shorten</button>
+        </form>
+        <p id="shortened-result"></p>
+    </div>
+
+    <script>
+        document.getElementById('shorten-form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const urlInput = document.getElementById('url-input').value;
+            const resultDiv = document.getElementById('shortened-result');
+
+            try {
+                const response = await fetch('/shorten', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ url: urlInput }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.innerHTML = `Short URL: <a href="${data.short_url}" target="_blank">${data.short_url}</a>`;
+                    // Optional: refresh the list of URLs or add the new one dynamically
+                    location.reload(); // Simple refresh for now
+                } else {
+                    resultDiv.innerHTML = `<span class="error">Error: ${data.error || 'Failed to shorten URL'}</span>`;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `<span class="error">An unexpected error occurred.</span>`;
+            }
+        });
+    </script>
+</body>
+</html>

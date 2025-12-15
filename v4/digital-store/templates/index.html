@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}الرئيسية - متجرنا{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">مرحباً بك في متجرنا</h1>
+        <p class="hero-subtitle">أفضل المنتجات بأفضل الأسعار</p>
+        <div class="hero-buttons">
+            <a href="#products" class="btn btn-lg btn-primary">تسوق الآن</a>
+            <a href="#offers" class="btn btn-lg btn-outline">عروض خاصة</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3" alt="Shopping">
+    </div>
+</section>
+
+<!-- Featured Categories -->
+<section class="categories-section">
+    <div class="container">
+        <h2 class="section-title">الفئات المميزة</h2>
+        <div class="categories-grid">
+            <div class="category-card" hx-get="{{ url_for('category_products', category='electronics') }}" hx-target="#products-container">
+                <div class="category-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>إلكترونيات</h3>
+            </div>
+            <div class="category-card" hx-get="{{ url_for('category_products', category='clothing') }}" hx-target="#products-container">
+                <div class="category-icon">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <h3>ملابس</h3>
+            </div>
+            <div class="category-card" hx-get="{{ url_for('category_products', category='furniture') }}" hx-target="#products-container">
+                <div class="category-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>أثاث</h3>
+            </div>
+            <div class="category-card" hx-get="{{ url_for('category_products', category='books') }}" hx-target="#products-container">
+                <div class="category-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>كتب</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section" id="products">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title" id="products-title">المنتجات المميزة</h2>
+            <div class="filter-options">
+                <select class="form-select" hx-get="{{ url_for('filter_products') }}" hx-target="#products-container" hx-trigger="change" name="sort">
+                    <option value="default">الترتيب حسب</option>
+                    <option value="bestseller">الأكثر مبيعاً</option>
+                    <option value="newest">الأحدث</option>
+                    <option value="price-low">السعر: من الأقل للأعلى</option>
+                    <option value="price-high">السعر: من الأعلى للأقل</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="products-container">
+            {% include 'partials/products.html' %}
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section">
+    <div class="container">
+        <div class="newsletter-content">
+            <div class="newsletter-info">
+                <h3>اشترك في نشرتنا البريدية</h3>
+                <p>احصل على أحدث العروض والخصومات مباشرة في بريدك الإلكتروني</p>
+            </div>
+            <form class="newsletter-form" hx-post="{{ url_for('newsletter_subscribe') }}" hx-target="#newsletter-message">
+                <input type="email" name="email" placeholder="بريدك الإلكتروني" required>
+                <button type="submit" class="btn btn-primary">
+                    اشترك الآن
+                    <span class="htmx-indicator">
+                        <span class="loading-spinner"></span>
+                    </span>
+                </button>
+            </form>
+            <div id="newsletter-message"></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

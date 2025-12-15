@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة سيارة</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.0/dist/tailwind.min.css" rel="stylesheet">
+    <div class="bg-overlay"></div>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-car"></i>
+            <span>تأجير وبيع السيارات</span>
+        </div>
+        <ul>
+            <li><a href="/cars"><i class="fa-solid fa-car-side"></i> السيارات</a></li>
+            <li><a href="/customers"><i class="fa-solid fa-user"></i> العملاء</a></li>
+            <li><a href="/reservations"><i class="fa-solid fa-calendar-check"></i> الحجوزات</a></li>
+            <li><a href="/sales"><i class="fa-solid fa-money-bill-wave"></i> المبيعات</a></li>
+            <li><a href="/payments"><i class="fa-solid fa-credit-card"></i> المدفوعات</a></li>
+        </ul>
+        <button id="toggle-dark" class="btn"><i class="fa-solid fa-moon"></i> الوضع الليلي</button>
+    </div>
+    <div class="container main-content">
+        <h2 class="text-2xl font-bold text-blue-600 mb-4">إضافة سيارة جديدة</h2>
+        <form method="post" class="max-w-md mx-auto bg-white rounded-lg shadow p-6 flex flex-col gap-4">
+            <input type="text" name="brand" placeholder="الماركة" required class="border border-blue-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="model" placeholder="الموديل" required class="border border-blue-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="number" name="year" placeholder="السنة" required class="border border-blue-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="number" name="price" placeholder="السعر" required class="border border-blue-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <input type="text" name="status" placeholder="الحالة" required class="border border-blue-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            <button type="submit" class="btn main-btn bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg shadow">حفظ</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById('toggle-dark').onclick = function() {
+            document.body.classList.toggle('dark-mode');
+        };
+    </script>
+</body>
+</html>

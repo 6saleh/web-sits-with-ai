@@ -1,0 +1,15 @@
+extends layout
+
+block content
+  article.post
+    header.post-header
+      h1.post-title #{post.title}
+      .post-meta
+        span.post-author By #{post.author}
+        span.post-date #{post.date}
+    
+    .post-content
+      p #{post.content}
+      
+      .post-actions
+        a.back-link(href="/") ← Back to All Posts

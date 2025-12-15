@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}إنشاء حساب - متجرنا{% endblock %}
+
+{% block content %}
+<div class="auth-section">
+    <div class="container">
+        <div class="form-container">
+            <h1>إنشاء حساب جديد</h1>
+            
+            <form method="POST">
+                <div class="form-group">
+                    <label for="name">الاسم:</label>
+                    <input type="text" name="name" id="name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني:</label>
+                    <input type="email" name="email" id="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور:</label>
+                    <input type="password" name="password" id="password" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">إنشاء الحساب</button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 1.5rem;">
+                <p>لديك حساب بالفعل؟ <a href="{{ url_for('login') }}" class="btn-link">تسجيل الدخول</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

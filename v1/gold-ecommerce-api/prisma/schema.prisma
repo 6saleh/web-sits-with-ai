@@ -1,0 +1,66 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User Model
+model User {
+  id        String    @id @default(uuid()) // Using UUIDs for user IDs for better security and scalability
+  name      String
+  email     String    @unique // Email must be unique
+  password  String    // Hashed password
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  orders    Order[]   // A user can have multiple orders (one-to-many relation)
+
+  @@map("users") // Maps the model to a 'users' table in the database
+}
+
+// Product Model
+model Product {
+  id          Int      @id @default(autoincrement()) // Auto-incrementing integer ID
+  name        String
+  description String? // Optional description
+  price       Float    // Using Float for price, consider Decimal for high precision financial apps
+  stock       Int      @default(0) // Current stock level
+  imageUrl    String? // Optional URL for product image
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  orderItems  OrderItem[] // A product can be part of many order items
+
+  @@map("products") // Maps the model to a 'products' table
+}
+
+// Order Model
+model Order {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id]) // Relation to the User model
+  totalAmount Float     // Total amount of the order
+  status    String    @default("pending") // e.g., "pending", "completed", "cancelled"
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  items     OrderItem[] // An order can have many order items
+
+  @@map("orders")
+}
+
+// OrderItem Model (Junction table for Order and Product)
+model OrderItem {
+  id        String   @id @default(uuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id])
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id])
+  quantity  Int
+  priceAtPurchase Float // Price of the product at the time of purchase
+
+  @@unique([orderId, productId]) // Ensures a product can only be listed once per order item
+  @@map("order_items")
+}

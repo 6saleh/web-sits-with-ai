@@ -1,0 +1,90 @@
+<div class="row" id="productsContainer">
+    {% for product in products %}
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 product-item">
+        <div class="card h-100 product-card">
+            {% if product.featured %}
+            <span class="badge bg-success position-absolute top-0 start-0 m-3">مميز</span>
+            {% endif %}
+            {% if product.old_price %}
+            <span class="badge bg-danger position-absolute top-0 end-0 m-3">خصم</span>
+            {% endif %}
+            <div class="product-image-container">
+                <img src="{{ product.image_url or 'https://via.placeholder.com/300x200' }}" class="card-img-top" alt="{{ product.name }}">
+                <div class="product-actions">
+                    <button class="btn btn-sm btn-outline-light" onclick="quickView('{{ product._id }}')">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-light">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text text-muted small">{{ product.description[:80] }}...</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="h6 text-primary mb-0">{{ "%.2f"|format(product.price) }} ريال</span>
+                        {% if product.old_price %}
+                        <small class="text-muted text-decoration-line-through ms-1">{{ "%.2f"|format(product.old_price) }} ريال</small>
+                        {% endif %}
+                    </div>
+                    <div class="rating small">
+                        {% for i in range(5) %}
+                            {% if i < product.rating|round|int %}
+                                <i class="fas fa-star text-warning"></i>
+                            {% else %}
+                                <i class="far fa-star text-warning"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="mt-3">
+                    {% if current_user and current_user.is_authenticated %}
+                    <form method="POST" action="{{ url_for('add_to_cart') }}" class="d-inline">
+                        <input type="hidden" name="product_id" value="{{ product._id }}">
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit" class="btn btn-primary btn-sm w-100">
+                            <i class="fas fa-cart-plus"></i> أضف للسلة
+                        </button>
+                    </form>
+                    {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-primary btn-sm w-100">
+                        <i class="fas fa-cart-plus"></i> أضف للسلة
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Pagination -->
+{% if total_products > per_page %}
+<nav aria-label="Page navigation" class="mt-5">
+    <ul class="pagination justify-content-center">
+        {% if page > 1 %}
+        <li class="page-item">
+            <a class="page-link" href="{{ url_for('category_page', category_name=category_name, page=page-1, sort=sort_by, filter=filter_by, min_price=min_price, max_price=max_price) }}" aria-label="Previous">
+                <span aria-hidden="true">&raquo;</span>
+            </a>
+        </li>
+        {% endif %}
+        
+        {% for p in range(max(1, page-2), min(page+3, (total_products // per_page) + 2)) %}
+        <li class="page-item {% if p == page %}active{% endif %}">
+            <a class="page-link" href="{{ url_for('category_page', category_name=category_name, page=p, sort=sort_by, filter=filter_by, min_price=min_price, max_price=max_price) }}">{{ p }}</a>
+        </li>
+        {% endfor %}
+        
+        {% if page < (total_products // per_page) %}
+        <li class="page-item">
+            <a class="page-link" href="{{ url_for('category_page', category_name=category_name, page=page+1, sort=sort_by, filter=filter_by, min_price=min_price, max_price=max_price) }}" aria-label="Next">
+                <span aria-hidden="true">&laquo;</span>
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}

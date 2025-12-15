@@ -1,0 +1,33 @@
+<%- include('_partials/header', { 
+    title: 'User Dashboard',
+    user,
+    scripts: ['/js/dashboard.js']
+  }) %>
+  
+  <div class="row">
+    <div class="col-md-8 mx-auto">
+      <div class="card">
+        <div class="card-header">
+          <h4>User Profile</h4>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4 text-center">
+              <img src="https://ui-avatars.com/api/?name=<%= user.username %>&background=random" 
+                   class="rounded-circle mb-3" 
+                   width="150" 
+                   alt="Profile">
+            </div>
+            <div class="col-md-8">
+              <h3><%= user.username %></h3>
+              <p class="text-muted"><%= user.email %></p>
+              <hr>
+              <p>Member since: <%= new Date(user.createdAt).toLocaleDateString() %></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <%- include('_partials/scripts') %>

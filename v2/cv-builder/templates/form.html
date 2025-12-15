@@ -1,0 +1,54 @@
+<!-- templates/form.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>أدخل بياناتك</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="form-container">
+        <h2>املأ بياناتك الشخصية</h2>
+        <form method="post">
+            <label>الاسم الكامل:</label>
+            <input type="text" name="name" required>
+
+            <label>المسمى الوظيفي:</label>
+            <input type="text" name="title" required>
+
+            <label>البريد الإلكتروني:</label>
+            <input type="email" name="email" required>
+
+            <label>الهاتف:</label>
+            <input type="text" name="phone">
+
+            <label>العنوان:</label>
+            <input type="text" name="address">
+
+            <label>ملخص مهني:</label>
+            <textarea name="summary" rows="4" placeholder="اكتب 3-4 أسطر تلخص فيها خبرتك ومهاراتك"></textarea>
+
+            <label>الخبرة العملية (واحدة في كل سطر):</label>
+            <textarea name="experience" rows="6" placeholder="مطور ويب - شركة ABC - 2020-2023&#10;محلل بيانات - شركة XYZ - 2018-2020"></textarea>
+
+            <label>التعليم (كل سطر يمثل شهادة):</label>
+            <textarea name="education" rows="4" placeholder="بكالوريوس علوم الحاسب - جامعة التقنية - 2018"></textarea>
+
+            <label>المهارات (افصل بفاصلة):</label>
+            <input type="text" name="skills" placeholder="Python, Leadership, Communication">
+
+            <label>اختر قالبًا:</label>
+            <select name="template">
+                <option value="template1">قالب احترافي أنيق</option>
+                <option value="template2">قالب حديث (سيُضاف لاحقاً)</option>
+            </select>
+
+            <button type="submit">عرض المعاينة</button>
+        </form>
+
+        <div class="actions">
+            <a href="{{ url_for('index') }}">العودة للرئيسية</a>
+        </div>
+    </div>
+</body>
+</html>

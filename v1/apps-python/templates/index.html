@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تأجير وبيع السيارات</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-overlay"></div>
+    <div class="sidebar">
+    <div style="background:#f7f9fa;min-height:100vh;padding:0;margin:0;">
+        <div style="max-width:900px;margin:40px auto 0 auto;padding:32px 16px;background:#fff;border-radius:12px;box-shadow:0 2px 12px #e0e7ef;">
+            <h1 style="font-size:2.2rem;color:#2563eb;font-weight:bold;margin-bottom:32px;text-align:center;">لوحة التحكم</h1>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin-bottom:32px;">
+                <div style="background:#e0e7ef;border-radius:10px;padding:24px;text-align:center;">
+                    <span style="font-size:1.1rem;color:#2563eb;">عدد السيارات</span>
+                    <h2 style="font-size:2rem;color:#2563eb;font-weight:bold;">{{ stats.cars }}</h2>
+                </div>
+                <div style="background:#e0e7ef;border-radius:10px;padding:24px;text-align:center;">
+                    <span style="font-size:1.1rem;color:#22c55e;">عدد العملاء</span>
+                    <h2 style="font-size:2rem;color:#22c55e;font-weight:bold;">{{ stats.customers }}</h2>
+                </div>
+                <div style="background:#e0e7ef;border-radius:10px;padding:24px;text-align:center;">
+                    <span style="font-size:1.1rem;color:#f59e42;">عدد الحجوزات</span>
+                    <h2 style="font-size:2rem;color:#f59e42;font-weight:bold;">{{ stats.reservations }}</h2>
+                </div>
+                <div style="background:#e0e7ef;border-radius:10px;padding:24px;text-align:center;">
+                    <span style="font-size:1.1rem;color:#6366f1;">عدد المبيعات</span>
+                    <h2 style="font-size:2rem;color:#6366f1;font-weight:bold;">{{ stats.sales }}</h2>
+                </div>
+                <div style="background:#e0e7ef;border-radius:10px;padding:24px;text-align:center;">
+                    <span style="font-size:1.1rem;color:#ec4899;">عدد المدفوعات</span>
+                    <h2 style="font-size:2rem;color:#ec4899;font-weight:bold;">{{ stats.payments }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+</html>

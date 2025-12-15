@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Login</title><link rel="stylesheet" href="css/style.css"></head>
+<body>
+  <h1>Login</h1>
+  <form id="loginForm">
+    <input id="username" placeholder="Username" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+  <p id="msg"></p>
+  <a href="register.html">Create account</a>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async e=>{
+      e.preventDefault();
+      const res = await fetch('http://localhost:5000/api/login', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({username:username.value, password:password.value})
+      });
+      const data = await res.json();
+      if(data.access_token){
+        localStorage.setItem('token', data.access_token);
+        location.href='products.html';
+      }else{
+        msg.textContent = data.error || "Login failed";
+      }
+    });
+  </script>
+</body>
+</html>

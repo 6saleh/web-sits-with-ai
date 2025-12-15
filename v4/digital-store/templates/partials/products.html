@@ -1,0 +1,102 @@
+{% if products %}
+    <div class="products-grid">
+        {% for product in products %}
+            <div class="product-card">
+                {% if product.price < 50 %}
+                    <span class="product-badge">عروض خاصة</span>
+                {% endif %}
+                
+                <div class="product-image-container">
+                    <img src="{{ product.image_url or 'https://via.placeholder.com/280x220' }}" 
+                         alt="{{ product.name }}" class="product-image">
+                    <div class="product-actions">
+                        <button class="action-btn quick-view" 
+                                hx-get="{{ url_for('product_quick_view', product_id=product._id) }}" 
+                                hx-target="#product-modal"
+                                title="عرض سريع">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn add-to-wishlist" title="المفضلة">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="product-info">
+                    <div class="product-category">{{ product.category }}</div>
+                    <h3 class="product-name">
+                        <a href="{{ url_for('product_detail', product_id=product._id) }}">
+                            {{ product.name }}
+                        </a>
+                    </h3>
+                    
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(24)</span>
+                    </div>
+                    
+                    <div class="product-price">
+                        {{ "%.2f"|format(product.price) }} 
+                        <span class="currency">ريال</span>
+                        {% if product.old_price %}
+                            <span class="old-price">{{ "%.2f"|format(product.old_price) }} ريال</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="product-buttons">
+                        <a href="{{ url_for('product_detail', product_id=product._id) }}" 
+                           class="btn btn-outline">التفاصيل</a>
+                        
+                        {% if current_user and current_user.is_authenticated %}
+                            <form method="POST" action="{{ url_for('add_to_cart') }}" class="add-to-cart-form">
+                                <input type="hidden" name="product_id" value="{{ product._id }}">
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    أضف للسلة
+                                </button>
+                            </form>
+                        {% else %}
+                            <a href="{{ url_for('login') }}" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i>
+                                أضف للسلة
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    
+    {% if not query and products|length >= 12 %}
+        <div class="pagination">
+            {% if page > 1 %}
+                <a href="{{ url_for('index', page=page-1) }}" class="page-link">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            {% endif %}
+            
+            {% for p in range(1, 4) %}
+                <a href="{{ url_for('index', page=p) }}" 
+                   class="page-link {% if page == p %}active{% endif %}">
+                    {{ p }}
+                </a>
+            {% endfor %}
+            
+            <a href="{{ url_for('index', page=page+1) }}" class="page-link">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+        </div>
+    {% endif %}
+{% else %}
+    <div class="no-products">
+        <i class="fas fa-box-open"></i>
+        <h3>لا توجد منتجات</h3>
+        <p>لم يتم العثور على منتجات تطابق بحثك</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary">تصفح جميع المنتجات</a>
+    </div>
+{% endif %}

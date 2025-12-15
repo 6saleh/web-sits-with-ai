@@ -1,0 +1,47 @@
+<div class="modal-content">
+    <button class="modal-close" onclick="this.closest('.modal').classList.remove('show')">
+        <i class="fas fa-times"></i>
+    </button>
+    
+    <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 300px;">
+            <img src="{{ product.image_url or 'https://via.placeholder.com/400x400' }}" 
+                 alt="{{ product.name }}" style="width: 100%; border-radius: 10px;">
+        </div>
+        <div style="flex: 1; min-width: 300px;">
+            <h2>{{ product.name }}</h2>
+            <div class="product-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="far fa-star"></i>
+                <span>(24 تقييم)</span>
+            </div>
+            <p class="product-price" style="font-size: 2rem; margin: 1rem 0;">
+                {{ "%.2f"|format(product.price) }} ريال
+            </p>
+            <p style="margin-bottom: 2rem;">{{ product.description }}</p>
+            
+            {% if current_user and current_user.is_authenticated %}
+                <form method="POST" action="{{ url_for('add_to_cart') }}">
+                    <input type="hidden" name="product_id" value="{{ product._id }}">
+                    <div class="form-group">
+                        <label for="quantity">الكمية:</label>
+                        <input type="number" name="quantity" id="quantity" value="1" min="1" max="10" class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width: 100%;">
+                        <i class="fas fa-shopping-cart"></i>
+                        أضف إلى السلة
+                    </button>
+                </form>
+            {% else %}
+                <p>يرجى <a href="{{ url_for('login') }}">تسجيل الدخول</a> لإضافة المنتج إلى السلة</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelector('.modal').classList.add('show');
+</script>

@@ -1,0 +1,27 @@
+# docker-compose.yml
+version: '3.8' # نحدد إصدار Docker Compose الذي نستخدمه
+
+services: # هنا نحدد الخدمات التي ستعمل ضمن بيئتنا
+  db: # هذا هو اسم الخدمة لقاعدة البيانات، يمكنك تسميتها ما شئت ولكن 'db' هو الشائع
+    image: postgres:latest # نستخدم صورة PostgreSQL الرسمية من Docker Hub بالإصدار 16. هذا هو أحدث إصدار مستقر.
+    container_name: gold_shop_db # اسم مميز للـ container في Docker، يسهل التعرف عليه
+    restart: always # هذا يضمن أن الـ container سيعاد تشغيله تلقائيًا إذا توقف لسبب ما
+    ports: # نربط منفذ الـ container بمنفذ على جهازنا المحلي
+      - "5432:5432" # المنفذ الافتراضي لـ PostgreSQL هو 5432. يعني: 5432 (الجهاز المحلي):5432 (داخل الـ container)
+    environment: # هنا نحدد المتغيرات البيئية اللازمة لتشغيل PostgreSQL
+      POSTGRES_DB: gold_shop_db # اسم قاعدة البيانات التي سيتم إنشاؤها تلقائيًا
+      POSTGRES_USER: golduser # اسم المستخدم لقاعدة البيانات
+      POSTGRES_PASSWORD: goldpassword # كلمة المرور للمستخدم (تأكد من تغييرها في بيئة الإنتاج!)
+    volumes: # هنا نحدد مجلدات التخزين المستمر
+      - db_data:/var/lib/postgresql/data # نربط مجلدًا (Volume) على جهازنا المحلي بمسار تخزين البيانات داخل الـ container
+                                         # هذا يضمن أن بيانات قاعدة البيانات لن تُفقد إذا أعدت بناء الـ container
+    networks: # نحدد الشبكات التي سينتمي إليها هذا الـ container
+      - gold_shop_network # هذا يسمح لنا بربط خدمات أخرى (مثل الـ Backend) بنفس الشبكة لتمكين التواصل
+  # هنا يمكننا إضافة خدمات أخرى لاحقًا مثل الـ Backend و Redis
+
+networks: # تعريف الشبكات التي نستخدمها
+  gold_shop_network:
+    driver: bridge # نوع الشبكة، 'bridge' هو الافتراضي والأكثر شيوعًا للتطبيقات الصغيرة والمتوسطة
+
+volumes: # تعريف الـ volumes التي نستخدمها
+  db_data: # اسم الـ voluiime الذي سيستخدمه الـ container لحفظ بيانات PostgreSQL

@@ -1,0 +1,29 @@
+extends layout
+
+block content
+  .create-post-page
+    h1 Create New Blog Post
+    
+    if error
+      .error-message #{error}
+    
+    form.create-form(action="/create" method="POST")
+      .form-group
+        label(for="title") Title *
+        input#title.form-input(type="text" name="title" required value=formData ? formData.title : '')
+      
+      .form-group
+        label(for="author") Author *
+        input#author.form-input(type="text" name="author" required value=formData ? formData.author : '')
+      
+      .form-group
+        label(for="excerpt") Excerpt (Optional)
+        textarea#excerpt.form-textarea(name="excerpt" placeholder="Brief description of your post..." rows="3")= formData ? formData.excerpt : ''
+      
+      .form-group
+        label(for="content") Content *
+        textarea#content.form-textarea(name="content" required placeholder="Write your blog post content here..." rows="10")= formData ? formData.content : ''
+      
+      .form-actions
+        button.btn.btn-primary(type="submit") Create Post
+        a.btn.btn-secondary(href="/") Cancel

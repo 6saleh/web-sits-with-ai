@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}الرئيسية - متجرنا{% endblock %}
+
+{% from 'macros.html' import product_card %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section d-flex align-items-center py-5">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+        <div class="hero-content col-md-6 mb-4">
+            <h1 class="hero-title">مرحباً بك في متجرنا</h1>
+            <p class="hero-subtitle">أفضل المنتجات بأفضل الأسعار</p>
+            <div class="hero-buttons mt-3">
+                <a href="#products" class="btn btn-lg btn-primary">تسوق الآن</a>
+                <a href="{{ url_for('featured_products') }}" class="btn btn-lg btn-outline">العروض المميزة</a>
+            </div>
+        </div>
+        <div class="hero-image col-md-6 text-center mb-4">
+            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3" 
+                 alt="Shopping" class="img-fluid rounded">
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="categories-section py-5">
+    <div class="container">
+        <h2 class="section-title text-center mb-4">تسوق حسب الفئة</h2>
+        <div class="row g-4 justify-content-center">
+            {% for cat in categories %}
+            <a href="{{ url_for(cat.endpoint) }}" class="col-md-2 category-card text-center p-3 border rounded text-decoration-none">
+                <div class="category-icon mb-2">
+                    <i class="{{ cat.icon }} fa-3x"></i>
+                </div>
+                <h5>{{ cat.name }}</h5>
+                <p class="text-muted small">{{ cat.description }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="featured-section py-5">
+    <div class="container">
+        <div class="section-header d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title">المنتجات المميزة</h2>
+            <a href="{{ url_for('featured_products') }}" class="btn btn-outline">عرض الكل</a>
+        </div>
+        <div class="row g-4">
+            {% for product in featured_products[:6] %}
+            <div class="col-lg-4 col-md-6">
+                {{ product_card(product, show_discount=True) }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- New Arrivals Section -->
+<section class="new-arrivals-section py-5 bg-light">
+    <div class="container">
+        <div class="section-header d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title">وصل حديثاً</h2>
+            <a href="{{ url_for('new_arrivals') }}" class="btn btn-outline">عرض الكل</a>
+        </div>
+        <div class="row g-4">
+            {% for product in new_arrivals[:4] %}
+            <div class="col-lg-3 col-md-6">
+                {{ product_card(product) }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="newsletter-section py-5">
+    <div class="container text-center">
+        <h3>اشترك في نشرتنا البريدية</h3>
+        <p>احصل على أحدث العروض والخصومات مباشرة في بريدك الإلكتروني</p>
+        <form class="newsletter-form d-flex justify-content-center mt-3" hx-post="{{ url_for('newsletter_subscribe') }}" hx-target="#newsletter-message">
+            <input type="email" name="email" placeholder="بريدك الإلكتروني" class="form-control w-50 me-2" required>
+            <button type="submit" class="btn btn-primary">
+                اشترك الآن
+                <span class="htmx-indicator"><span class="loading-spinner"></span></span>
+            </button>
+        </form>
+        <div id="newsletter-message" class="mt-2"></div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// HTMX loading indicator
+document.addEventListener('htmx:beforeRequest', function(evt) {
+    const container = evt.target;
+    if(container) {
+        container.innerHTML = '<div class="text-center py-5"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading...</span></div></div>';
+    }
+});
+</script>
+{% endblock %}

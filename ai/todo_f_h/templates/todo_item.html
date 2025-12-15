@@ -1,0 +1,12 @@
+<div class="todo-item {% if todo.completed %}completed{% endif %}" 
+     hx-target="this" 
+     hx-swap="outerHTML">
+    <input type="checkbox" 
+           {% if todo.completed %}checked{% endif %}
+           hx-post="{{ url_for('toggle_todo', todo_id=todo.id) }}">
+    <span>{{ todo.task }}</span>
+    <button class="delete-btn" 
+            hx-delete="{{ url_for('delete_todo', todo_id=todo.id) }}">
+        Delete
+    </button>
+</div>

@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}لوحة التحكم - متجرنا{% endblock %}
+
+{% block content %}
+<div class="admin-section">
+    <div class="container">
+        <h1>لوحة التحكم</h1>
+        
+        <!-- Add Product Form -->
+        <div class="admin-card">
+            <h2>إضافة منتج جديد</h2>
+            <form method="POST" action="{{ url_for('add_product') }}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">اسم المنتج:</label>
+                        <input type="text" name="name" id="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">الفئة:</label>
+                        <input type="text" name="category" id="category" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">الوصف:</label>
+                    <textarea name="description" id="description" class="form-control" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="price">السعر:</label>
+                        <input type="number" name="price" id="price" step="0.01" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="image_url">رابط الصورة:</label>
+                        <input type="url" name="image_url" id="image_url" class="form-control">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-success">إضافة المنتج</button>
+            </form>
+        </div>
+        
+        <!-- Products List -->
+        <div class="admin-card">
+            <h2>المنتجات الحالية</h2>
+            <div class="products-grid">
+                {% for product in products %}
+                    <div class="product-card">
+                        <img src="{{ product.image_url or 'https://via.placeholder.com/280x220' }}" 
+                             alt="{{ product.name }}" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">{{ product.name }}</h3>
+                            <p class="product-price">{{ "%.2f"|format(product.price) }} ريال</p>
+                            <p class="product-category">{{ product.category }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <!-- Orders List -->
+        <div class="admin-card">
+            <h2>الطلبات</h2>
+            <div class="orders-table">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الطلب</th>
+                            <th>المستخدم</th>
+                            <th>الحالة</th>
+                            <th>المجموع</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                            <tr>
+                                <td>{{ order._id }}</td>
+                                <td>{{ order.user_id }}</td>
+                                <td>
+                                    <form method="POST" action="{{ url_for('update_order_status') }}" style="display: inline;">
+                                        <input type="hidden" name="order_id" value="{{ order._id }}">
+                                        <select name="status" class="form-select" style="width: auto; display: inline-block;">
+                                            <option value="pending" {% if order.status == 'pending' %}selected{% endif %}>قيد الانتظار</option>
+                                            <option value="processing" {% if order.status == 'processing' %}selected{% endif %">قيد المعالجة</option>
+                                            <option value="shipped" {% if order.status == 'shipped' %}selected{% endif %}>تم الشحن</option>
+                                            <option value="delivered" {% if order.status == 'delivered' %}selected{% endif %}>تم التوصيل</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-primary">تحديث</button>
+                                    </form>
+                                </td>
+                                <td>{{ "%.2f"|format(order.total) }} ريال</td>
+                                <td>
+                                    <a href="#" class="btn btn-sm btn-outline">عرض التفاصيل</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Todo App</h1>
+    
+    <form hx-post="{{ url_for('add_todo') }}" hx-target="#todo-list" hx-swap="beforeend">
+        <input type="text" name="task" placeholder="Add a new task..." required>
+        <button type="submit">Add</button>
+    </form>
+    
+    <div id="todo-list">
+        {% for todo in todos %}
+            {% include 'todo_item.html' %}
+        {% endfor %}
+    </div>
+{% endblock %}

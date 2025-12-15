@@ -1,0 +1,20 @@
+# Ignore backend venv and other build artifacts
+backend/venv/
+backend/__pycache__/
+backend/.env
+backend/dist/ # If any backend build output is created
+
+# Ignore frontend node_modules and build output in the root context
+frontend/node_modules/
+frontend/dist/
+
+# General ignores
+.git/
+.gitignore
+.DS_Store
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+.env.*.local

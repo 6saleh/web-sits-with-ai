@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}متجر إلكتروني{% endblock %} </title>
+    
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.6"></script>
+    <script src="https://unpkg.com/htmx.org/dist/ext/ws.js"></script>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- HTMX Config -->
+    <script>
+        htmx.config.globalViewTransitions = true;
+        htmx.config.useTemplateFragments = true;
+        htmx.config.defaultSwapStyle = 'outerHTML';
+        htmx.config.defaultSettleDelay = 0;
+        htmx.config.defaultSwapDelay = 0;
+    </script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{{ url_for('index') }}" class="logo">
+                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="متجرنا">
+                متجرنا
+            </a>
+            
+          <div class="search-container">
+    <form class="search-form" action="{{ url_for('search') }}" method="GET">
+        <input type="text" name="q" class="search-input" placeholder="ابحث عن منتج..." 
+               hx-get="{{ url_for('search_suggestions') }}" hx-target=".search-suggestions" hx-trigger="keyup changed delay:500ms">
+        <button type="submit" class="search-btn">
+            <i class="fas fa-search"></i>
+        </button>
+    </form>
+    <div class="search-suggestions"></div>
+</div>
+            
+            <div class="nav-categories">
+                <button class="categories-toggle">
+                    <i class="fas fa-bars"></i>
+                    <span>الفئات</span>
+                </button>
+                <div class="categories-dropdown">
+                    <a href="{{ url_for('electronics') }}" class="category-link">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>إلكترونيات</span>
+                    </a>
+                    <a href="{{ url_for('clothing') }}" class="category-link">
+                        <i class="fas fa-tshirt"></i>
+                        <span>ملابس</span>
+                    </a>
+                    <a href="{{ url_for('books') }}" class="category-link">
+                        <i class="fas fa-book"></i>
+                        <span>كتب</span>
+                    </a>
+                    <a href="{{ url_for('furniture') }}" class="category-link">
+                        <i class="fas fa-couch"></i>
+                        <span>أثاث</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="{{ url_for('featured_products') }}" class="category-link">
+                        <i class="fas fa-star"></i>
+                        <span>المنتجات المميزة</span>
+                    </a>
+                    <a href="{{ url_for('deals') }}" class="category-link">
+                        <i class="fas fa-tags"></i>
+                        <span>العروض</span>
+                    </a>
+                    <a href="{{ url_for('new_arrivals') }}" class="category-link">
+                        <i class="fas fa-sparkles"></i>
+                        <span>وصل حديثاً</span>
+                    </a>
+                </div>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">الرئيسية</a></li>
+                {% if current_user and current_user.is_authenticated %}
+                    <li>
+                        <a href="{{ url_for('cart') }}" hx-get="{{ url_for('cart') }}" hx-target="#cart-modal" hx-trigger="click">
+                            <i class="fas fa-shopping-cart"></i>
+                            السلة
+                            {% if session.cart and session.cart|length > 0 %}
+                                <span class="cart-count">{{ session.cart|length }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                    {% if current_user.is_admin %}
+                        <li><a href="{{ url_for('admin') }}">لوحة التحكم</a></li>
+                    {% endif %}
+                    <li><a href="{{ url_for('logout') }}">تسجيل الخروج</a></li>
+                {% else %}
+                    <li>
+                        <a href="#" onclick="document.getElementById('auth-modal').classList.add('show'); return false;">
+                            <i class="fas fa-user"></i>
+                            حسابي
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% include 'partials/alerts.html' %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Modals -->
+    <div id="cart-modal" class="modal"></div>
+    <div id="auth-modal" class="modal"></div>
+    <div id="product-modal" class="modal"></div>
+    <div id="quickViewModal" class="modal"></div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">من نحن</a>
+                <a href="#">اتصل بنا</a>
+                <a href="#">الشروط والأحكام</a>
+                <a href="#">سياسة الخصوصية</a>
+            </div>
+            <p>&copy; 2025 متجر إلكتروني. جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

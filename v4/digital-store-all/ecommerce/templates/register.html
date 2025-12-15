@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}إنشاء حساب - متجرنا{% endblock %}
+
+{% block content %}
+<div class="auth-section">
+    <div class="container">
+        <div class="form-container">
+            <div class="auth-header">
+                <h1>إنشاء حساب جديد</h1>
+                <p>انضم إلينا واستمتع بتجربة تسوق مميزة</p>
+            </div>
+            
+            <form method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل</label>
+                        <div class="input-group">
+                            <i class="fas fa-user input-group-icon"></i>
+                            <input type="text" name="name" id="name" class="form-control" 
+                                   placeholder="أدخل اسمك الكامل" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope input-group-icon"></i>
+                            <input type="email" name="email" id="email" class="form-control" 
+                                   placeholder="أدخل بريدك الإلكتروني" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock input-group-icon"></i>
+                        <input type="password" name="password" id="password" class="form-control" 
+                               placeholder="أنشئ كلمة مرور قوية" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm_password">تأكيد كلمة المرور</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock input-group-icon"></i>
+                        <input type="password" name="confirm_password" id="confirm_password" class="form-control" 
+                               placeholder="أعد كتابة كلمة المرور" required>
+                    </div>
+                </div>
+                
+                <div class="form-check">
+                    <input type="checkbox" id="terms" class="form-check-input" required>
+                    <label for="terms" class="form-check-label">
+                        أوافق على <a href="#">الشروط والأحكام</a> و<a href="#">سياسة الخصوصية</a>
+                    </label>
+                </div>
+                
+                <div class="form-check">
+                    <input type="checkbox" id="newsletter" class="form-check-input">
+                    <label for="newsletter" class="form-check-label">
+                        أرغب في تلقي النشرة البريدية والعروض الخاصة
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i>
+                    إنشاء حساب
+                </button>
+            </form>
+            
+            <div class="social-login">
+                <p>أو سجل باستخدام</p>
+                <div class="social-buttons">
+                    <a href="#" class="social-btn" title="جوجل">
+                        <i class="fab fa-google"></i>
+                    </a>
+                    <a href="#" class="social-btn" title="فيسبوك">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-btn" title="تويتر">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="auth-links">
+                <p>لديك حساب بالفعل؟</p>
+                <a href="{{ url_for('login') }}" class="btn-link">تسجيل الدخول</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

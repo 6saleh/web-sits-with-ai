@@ -1,0 +1,39 @@
+<header>
+    <nav>
+        <a href="{{ url_for('index') }}" class="logo">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="متجرنا">
+            متجرنا
+        </a>
+        
+        <div class="search-container">
+            <form class="search-form" hx-get="{{ url_for('search') }}" hx-target="#products-container" hx-trigger="keyup changed delay:500ms">
+                <input type="text" name="q" class="search-input" placeholder="ابحث عن منتج...">
+                <button type="submit" class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="{{ url_for('index') }}">الرئيسية</a></li>
+            {% if current_user and current_user.is_authenticated %}
+                <li>
+                    <a href="{{ url_for('cart') }}" hx-get="{{ url_for('cart') }}" hx-target="#cart-modal" hx-trigger="click">
+                        <i class="fas fa-shopping-cart"></i>
+                        السلة
+                        {% if session.cart and session.cart|length > 0 %}
+                            <span class="cart-count">{{ session.cart|length }}</span>
+                        {% endif %}
+                    </a>
+                </li>
+                {% if current_user.is_admin %}
+                    <li><a href="{{ url_for('admin') }}">لوحة التحكم</a></li>
+                {% endif %}
+                <li><a href="{{ url_for('logout') }}">تسجيل الخروج</a></li>
+            {% else %}
+                <li><a href="{{ url_for('login') }}" hx-get="{{ url_for('login') }}" hx-target="#auth-modal" hx-trigger="click">تسجيل الدخول</a></li>
+                <li><a href="{{ url_for('register') }}" hx-get="{{ url_for('register') }}" hx-target="#auth-modal" hx-trigger="click">إنشاء حساب</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+</header>

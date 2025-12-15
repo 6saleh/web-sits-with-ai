@@ -1,0 +1,35 @@
+<%- include('_partials/header', { 
+    title: 'Welcome to Auth App',
+    user,
+    scripts: ['/js/home.js']
+  }) %>
+  
+  <div class="row">
+    <div class="col-md-8 mx-auto text-center">
+      <h1 class="display-4 mb-4">Welcome to Auth App</h1>
+      <p class="lead">
+        <% if (user) { %>
+          Hello, <%= user.username %>! You're logged in.
+        <% } else { %>
+          Please login or sign up to get started.
+        <% } %>
+      </p>
+      
+      <div class="mt-5">
+        <% if (user) { %>
+          <a href="/dashboard" class="btn btn-primary btn-lg me-3">
+            Go to Dashboard
+          </a>
+        <% } else { %>
+          <a href="/auth/login" class="btn btn-primary btn-lg me-3">
+            Login
+          </a>
+          <a href="/auth/signup" class="btn btn-outline-primary btn-lg">
+            Sign Up
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+  
+  <%- include('_partials/scripts') %>

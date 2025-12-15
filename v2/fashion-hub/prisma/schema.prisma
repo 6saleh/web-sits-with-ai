@@ -1,0 +1,326 @@
+// prisma/schema.prisma
+// ملف تعريف قاعدة البيانات لمتجر Fashion Hub
+
+// إعدادات Prisma العامة
+generator client {
+  provider = "prisma-client-js"  // مولد JavaScript/TypeScript client
+}
+
+// إعدادات قاعدة البيانات
+datasource db {
+  provider = "postgresql"  // نوع قاعدة البيانات
+  url      = env("DATABASE_URL")  // رابط الاتصال من ملف .env
+}
+
+// ========================================
+// جدول المستخدمين (Users)
+// ========================================
+model User {
+  id        String   @id @default(cuid())  // معرف فريد للمستخدم
+  email     String   @unique  // البريد الإلكتروني (فريد)
+  name      String?  // اسم المستخدم (اختياري)
+  password  String?  // كلمة المرور (اختيارية للتسجيل عبر OAuth)
+  image     String?  // صورة المستخدم
+  role      UserRole @default(CUSTOMER)  // دور المستخدم (عميل، مدير، إلخ)
+  
+  // الطوابع الزمنية
+  createdAt DateTime @default(now())  // تاريخ الإنشاء
+  updatedAt DateTime @updatedAt       // تاريخ آخر تحديث
+  
+  // العلاقات - ما يرتبط بالمستخدم
+  orders    Order[]     // طلبات المستخدم
+  reviews   Review[]    // تقييمات المستخدم
+  addresses Address[]   // عناوين المستخدم
+  cartItems CartItem[]  // عناصر سلة التسوق
+  
+  @@map("users")  // اسم الجدول في قاعدة البيانات
+}
+
+// تعداد أدوار المستخدمين
+enum UserRole {
+  CUSTOMER  // عميل عادي
+  ADMIN     // مدير المتجر
+  MODERATOR // مشرف
+}
+
+// ========================================
+// جدول الفئات (Categories)
+// ========================================
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique  // اسم الفئة (مثل: قمصان، بناطيل)
+  slug        String   @unique  // رابط ودود (مثل: t-shirts)
+  description String?  // وصف الفئة
+  image       String?  // صورة الفئة
+  isActive    Boolean  @default(true)  // هل الفئة نشطة؟
+  
+  // ترتيب العرض
+  order       Int      @default(0)
+  
+  // الطوابع الزمنية
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // العلاقات
+  products    Product[]  // المنتجات التابعة لهذه الفئة
+  
+  @@map("categories")
+}
+
+// ========================================
+// جدول المنتجات (Products)
+// ========================================
+model Product {
+  id          String   @id @default(cuid())
+  name        String   // اسم المنتج
+  slug        String   @unique  // رابط ودود
+  description String?  // وصف المنتج
+  price       Decimal  // السعر الأساسي
+  comparePrice Decimal?  // السعر قبل التخفيض (للمقارنة)
+  
+  // إدارة المخزون
+  sku         String?  @unique  // رمز المنتج
+  stock       Int      @default(0)  // الكمية المتوفرة
+  trackStock  Boolean  @default(true)  // هل نتتبع المخزون؟
+  
+  // حالة المنتج
+  isActive    Boolean  @default(true)  // هل المنتج نشط؟
+  isFeatured  Boolean  @default(false)  // هل المنتج مميز؟
+  
+  // الصور
+  images      String[]  // مجموعة روابط الصور
+  
+  // الوزن والأبعاد (للشحن)
+  weight      Decimal?
+  dimensions  String?   // مثل: "30x20x10 cm"
+  
+  // تحسين محركات البحث
+  metaTitle       String?
+  metaDescription String?
+  
+  // الطوابع الزمنية
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // العلاقات
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id])
+  
+  variants    ProductVariant[]  // متغيرات المنتج (مقاسات، ألوان)
+  reviews     Review[]         // تقييمات المنتج
+  orderItems  OrderItem[]      // عناصر الطلبات
+  cartItems   CartItem[]       // عناصر سلة التسوق
+  
+  @@map("products")
+}
+
+// ========================================
+// جدول متغيرات المنتج (المقاسات والألوان)
+// ========================================
+model ProductVariant {
+  id       String @id @default(cuid())
+  
+  // خيارات المتغير
+  size     String?  // المقاس (S, M, L, XL)
+  color    String?  // اللون
+  material String?  // المادة
+  
+  // السعر والمخزون لهذا المتغير
+  price    Decimal?  // سعر مختلف (اختياري)
+  stock    Int       @default(0)  // مخزون هذا المتغير
+  sku      String?   @unique  // رمز فريد للمتغير
+  
+  // صورة مخصصة للمتغير
+  image    String?
+  
+  // حالة المتغير
+  isActive Boolean @default(true)
+  
+  // الطوابع الزمنية
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // العلاقات
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  
+  orderItems OrderItem[]
+  cartItems  CartItem[]
+  
+  @@map("product_variants")
+}
+
+// ========================================
+// جدول سلة التسوق
+// ========================================
+model CartItem {
+  id        String @id @default(cuid())
+  quantity  Int    @default(1)  // الكمية
+  
+  // الطوابع الزمنية
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // العلاقات
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  
+  variantId String?
+  variant   ProductVariant? @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  
+  // فهرس مركب لمنع التكرار
+  @@unique([userId, productId, variantId])
+  @@map("cart_items")
+}
+
+// ========================================
+// جدول الطلبات (Orders)
+// ========================================
+model Order {
+  id            String      @id @default(cuid())
+  orderNumber   String      @unique  // رقم الطلب (مثل: ORD-2024-001)
+  
+  // معلومات الأسعار
+  subtotal      Decimal     // المجموع الفرعي
+  tax           Decimal     @default(0)  // الضريبة
+  shipping      Decimal     @default(0)  // الشحن
+  discount      Decimal     @default(0)  // الخصم
+  total         Decimal     // المجموع الكلي
+  
+  // حالة الطلب
+  status        OrderStatus @default(PENDING)
+  
+  // معلومات الشحن والفواتير
+  shippingAddress Json      // عنوان الشحن (JSON)
+  billingAddress  Json?     // عنوان الفاتورة (JSON)
+  
+  // معلومات الدفع
+  paymentMethod   String?   // طريقة الدفع
+  paymentId       String?   // معرف الدفعة من Stripe
+  paidAt          DateTime? // تاريخ الدفع
+  
+  // معلومات الشحن
+  shippingMethod  String?   // طريقة الشحن
+  trackingNumber  String?   // رقم التتبع
+  shippedAt       DateTime? // تاريخ الشحن
+  deliveredAt     DateTime? // تاريخ التسليم
+  
+  // ملاحظات
+  notes           String?   // ملاحظات العميل
+  adminNotes      String?   // ملاحظات الإدارة
+  
+  // الطوابع الزمنية
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // العلاقات
+  userId          String
+  user            User @relation(fields: [userId], references: [id])
+  
+  items           OrderItem[]  // عناصر الطلب
+  
+  @@map("orders")
+}
+
+// تعداد حالات الطلب
+enum OrderStatus {
+  PENDING     // في الانتظار
+  CONFIRMED   // مؤكد
+  PROCESSING  // قيد المعالجة
+  SHIPPED     // تم الشحن
+  DELIVERED   // تم التسليم
+  CANCELLED   // ملغي
+  RETURNED    // مُرجع
+}
+
+// ========================================
+// جدول عناصر الطلب
+// ========================================
+model OrderItem {
+  id        String  @id @default(cuid())
+  quantity  Int     // الكمية المطلوبة
+  price     Decimal // السعر وقت الطلب
+  
+  // الطوابع الزمنية
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // العلاقات
+  orderId   String
+  order     Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  
+  variantId String?
+  variant   ProductVariant? @relation(fields: [variantId], references: [id])
+  
+  @@map("order_items")
+}
+
+// ========================================
+// جدول العناوين
+// ========================================
+model Address {
+  id          String  @id @default(cuid())
+  firstName   String  // الاسم الأول
+  lastName    String  // الاسم الأخير
+  company     String? // اسم الشركة (اختياري)
+  address1    String  // العنوان الأول
+  address2    String? // العنوان الثاني (اختياري)
+  city        String  // المدينة
+  state       String  // المحافظة/الولاية
+  zipCode     String  // الرمز البريدي
+  country     String  // البلد
+  phone       String? // رقم الهاتف
+  
+  // نوع العنوان
+  type        AddressType @default(SHIPPING)
+  isDefault   Boolean     @default(false)  // هل هو العنوان الافتراضي؟
+  
+  // الطوابع الزمنية
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // العلاقات
+  userId      String
+  user        User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("addresses")
+}
+
+// تعداد أنواع العناوين
+enum AddressType {
+  SHIPPING  // عنوان الشحن
+  BILLING   // عنوان الفواتير
+  BOTH      // كلاهما
+}
+
+// ========================================
+// جدول التقييمات
+// ========================================
+model Review {
+  id        String   @id @default(cuid())
+  rating    Int      // التقييم (1-5)
+  title     String?  // عنوان التقييم
+  comment   String?  // نص التقييم
+  isActive  Boolean  @default(true)  // هل التقييم نشط؟
+  
+  // الطوابع الزمنية
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // العلاقات
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  
+  // فهرس مركب لمنع تقييم المنتج أكثر من مرة من نفس المستخدم
+  @@unique([userId, productId])
+  @@map("reviews")
+}

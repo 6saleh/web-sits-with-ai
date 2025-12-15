@@ -1,0 +1,72 @@
+# docker-compose.yml
+# ملف إعداد Docker Compose لتشغيل PostgreSQL محلياً
+
+version: '3.8'  # إصدار Docker Compose المستخدم
+
+services:  # تعريف الخدمات التي نريد تشغيلها
+  
+  # خدمة قاعدة البيانات PostgreSQL
+  postgres:
+    image: postgres:latest  # صورة PostgreSQL (alpine = نسخة خفيفة)
+    container_name: fashion_hub_db  # اسم الحاوية (Container)
+    restart: always  # إعادة التشغيل التلقائي عند توقف الحاوية
+    
+    # متغيرات البيئة - معلومات الاتصال بقاعدة البيانات
+    environment:
+      POSTGRES_USER: fashion_user      # اسم المستخدم
+      POSTGRES_PASSWORD: fashion_pass  # كلمة المرور
+      POSTGRES_DB: fashion_hub_db      # اسم قاعدة البيانات
+      POSTGRES_HOST_AUTH_METHOD: trust # طريقة المصادقة (للتطوير فقط)
+    
+    # تعيين المنافذ - ربط منفذ الحاوية بمنفذ الجهاز
+    ports:
+      - "5432:5432"  # المنفذ الافتراضي لـ PostgreSQL
+    
+    # ربط مجلدات لحفظ البيانات (حتى لا تُحذف عند إيقاف الحاوية)
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # مجلد حفظ البيانات
+      - ./init-scripts:/docker-entrypoint-initdb.d  # مجلد لملفات التهيئة الأولية
+    
+    # إعدادات الشبكة
+    networks:
+      - fashion_network
+    
+    # فحص صحة قاعدة البيانات
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fashion_user -d fashion_hub_db"]
+      interval: 10s      # كل 10 ثواني
+      timeout: 5s        # انتظار 5 ثواني للاستجابة
+      retries: 5         # 5 محاولات قبل اعتبار الخدمة معطلة
+      start_period: 30s  # انتظار 30 ثانية قبل بدء الفحص
+
+  # خدمة إدارة قاعدة البيانات (اختيارية - واجهة ويب لإدارة PostgreSQL)
+  #pgadmin:
+   # image: dpage/pgadmin4:latest  # صورة pgAdmin
+    #container_name: fashion_hub_pgadmin  # اسم الحاوية
+    #restart: always
+    
+  #  environment:
+   #   PGADMIN_DEFAULT_EMAIL: admin@fashion.com     # بريد تسجيل الدخول
+    #  PGADMIN_DEFAULT_PASSWORD: admin123           # كلمة مرور تسجيل الدخول
+     # PGADMIN_LISTEN_PORT: 80                      # منفذ pgAdmin
+    
+    #ports:
+     # - "8080:80"  # pgAdmin سيعمل على http://localhost:8080
+    
+    # ربط pgAdmin بقاعدة البيانات
+  #  depends_on:
+  #    postgres:
+   #     condition: service_healthy  # انتظار تشغيل PostgreSQL بنجاح
+    
+    #networks:
+     # - fashion_network
+
+# تعريف الشبكات
+networks:
+  fashion_network:
+    driver: bridge  # نوع الشبكة
+
+# تعريف المجلدات المستمرة (Volumes)
+volumes:
+  postgres_data:
+    driver: local  # حفظ البيانات محلياً على الجهاز

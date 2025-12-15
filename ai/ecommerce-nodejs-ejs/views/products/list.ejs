@@ -1,0 +1,66 @@
+
+<div class="container my-5">
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <h1>All Products</h1>
+    </div>
+    <div class="col-md-6 text-end">
+      <form class="d-flex" action="/products" method="GET">
+        <input class="form-control me-2" type="search" name="search" placeholder="Search products..." value="<%= searchQuery || '' %>">
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="row">
+    <% products.forEach(product => { %>
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <img 
+            src="<%= product.images && product.images[0] ? '/uploads/' + product.images[0].url : '/placeholder.jpg' %>" 
+            class="card-img-top" 
+            alt="<%= product.name %>"
+          >
+          <div class="card-body">
+            <h5 class="card-title"><%= product.name %></h5>
+            <p class="card-text"><%= product.description ? product.description.substring(0, 100) + '...' : 'No description' %></p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5">$<%= parseFloat(product.price).toFixed(2) %></span>
+              <a href="/products/<%= product._id %>" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+
+  <% if (products.length === 0) { %>
+    <div class="alert alert-info">No products found. Try a different search.</div>
+  <% } %>
+
+  <!-- Optional: Pagination -->
+  <% if (totalPages > 1) { %>
+    <nav aria-label="Page navigation">
+      <ul class="pagination justify-content-center">
+        <% for (let i = 1; i <= totalPages; i++) { %>
+          <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+            <a class="page-link" href="/products?page=<%= i %><%= searchQuery ? '&search=' + searchQuery : '' %>"><%= i %></a>
+          </li>
+        <% } %>
+      </ul>
+    </nav>
+  <% } %>
+</div>
+
+<script>
+  app.get('/products', (req, res) => {
+  const searchQuery = req.query.search || ''; // Get the search query from URL parameters
+  res.render('products', { 
+    searchQuery: searchQuery,
+    // other variables you need to pass to the view
+  });
+});
+</script>
+
+<%- include('_partials/footer') %>
+

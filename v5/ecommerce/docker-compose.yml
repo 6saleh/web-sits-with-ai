@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  # Flask Backend Service
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: flask_ecommerce_backend
+    volumes:
+      # Mount the backend source code for live changes during development
+      - ./backend:/app/backend
+    ports:
+      - "5000:5000"
+    environment:
+      # Load environment variables from host's .env file
+      - SECRET_KEY=${SECRET_KEY}
+      - MONGO_URI=${MONGO_URI}
+      - MONGO_DB_NAME=${MONGO_DB_NAME}
+    depends_on:
+      - mongo
+    restart: on-failure
+
+  # Vue Frontend Service (Nginx serving static files)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+    container_name: vue_ecommerce_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: on-failure
+
+  # MongoDB Database Service
+  mongo:
+    image: mongo:latest
+    container_name: mongodb_ecommerce
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    restart: always
+
+volumes:
+  mongo_data:

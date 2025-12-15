@@ -1,0 +1,71 @@
+/* Import Tailwind base, components, and utilities */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom fonts for Arabic support and better aesthetics */
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  direction: rtl; /* Ensure right-to-left for Arabic */
+  text-align: right;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure font-awesome icons are loaded for Vue */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css");
+
+
+/* Custom utilities or overrides */
+.container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Reverse for tailwind default space-x to match RTL */
+/* This is important for correct spacing in RTL when using space-x-N */
+/* Apply to flex/grid containers where space-x is used */
+[dir="rtl"] .space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+  margin-left: calc(var(--tw-space-x-reverse) * 0);
+  margin-right: calc(var(--tw-space-x-reverse) * var(--tw-space-x-reverse));
+}
+[dir="rtl"] .space-x-2 > :not([hidden]) ~ :not([hidden]) {
+  margin-left: calc(0.5rem * var(--tw-space-x-reverse));
+  margin-right: calc(0.5rem * (1 - var(--tw-space-x-reverse)));
+}
+[dir="rtl"] .space-x-4 > :not([hidden]) ~ :not([hidden]) {
+  margin-left: calc(1rem * var(--tw-space-x-reverse));
+  margin-right: calc(1rem * (1 - var(--tw-space-x-reverse)));
+}
+[dir="rtl"] .space-x-6 > :not([hidden]) ~ :not([hidden]) {
+  margin-left: calc(1.5rem * var(--tw-space-x-reverse));
+  margin-right: calc(1.5rem * (1 - var(--tw-space-x-reverse)));
+}
+[dir="rtl"] .space-x-8 > :not([hidden]) ~ :not([hidden]) {
+  margin-left: calc(2rem * var(--tw-space-x-reverse));
+  margin-right: calc(2rem * (1 - var(--tw-space-x-reverse)));
+}
+
+
+/* General button styling (if not fully covered by Tailwind classes) */
+.btn {
+  @apply px-4 py-2 rounded-md font-semibold transition duration-300;
+}
+.btn-primary {
+  @apply bg-blue-600 text-white hover:bg-blue-700;
+}
+.btn-outline {
+  @apply border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white;
+}
+
+/* Simple animations for components */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

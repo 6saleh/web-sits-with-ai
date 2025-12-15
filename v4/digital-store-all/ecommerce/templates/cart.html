@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}سلة التسوق - متجرنا{% endblock %}
+
+{% block content %}
+<div class="cart-section">
+    <div class="container">
+        <h1>سلة التسوق</h1>
+        
+        {% if cart_items %}
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>المنتج</th>
+                        <th>السعر</th>
+                        <th>الكمية</th>
+                        <th>المجموع</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                        <tr>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <img src="{{ item.product.image_url or 'https://via.placeholder.com/80x80' }}" 
+                                         alt="{{ item.product.name }}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                                    <div>
+                                        <h4>{{ item.product.name }}</h4>
+                                        <p style="color: var(--gray-color); font-size: 0.9rem;">{{ item.product.category }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>{{ "%.2f"|format(item.product.price) }} ريال</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('update_cart') }}" style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="hidden" name="product_id" value="{{ item.product._id }}">
+                                    <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="10" 
+                                           style="width: 60px; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                                    <button type="submit" class="btn btn-sm">تحديث</button>
+                                </form>
+                            </td>
+                            <td>{{ "%.2f"|format(item.total) }} ريال</td>
+                            <td>
+                                <form method="POST" action="{{ url_for('remove_from_cart') }}">
+                                    <input type="hidden" name="product_id" value="{{ item.product._id }}">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <div class="cart-total">
+                الإجمالي: {{ "%.2f"|format(total) }} ريال
+            </div>
+            
+            <div style="text-align: left; margin-top: 2rem;">
+                <form method="POST" action="{{ url_for('checkout') }}">
+                    <button type="submit" class="btn btn-lg btn-success">
+                        <i class="fas fa-credit-card"></i>
+                        إتمام الشراء
+                    </button>
+                </form>
+            </div>
+        {% else %}
+            <div class="no-products">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>سلة التسوق فارغة</h3>
+                <p>لم تقم بإضافة أي منتجات إلى سلة التسوق بعد</p>
+                <a href="{{ url_for('index') }}" class="btn btn-primary">تسوق الآن</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

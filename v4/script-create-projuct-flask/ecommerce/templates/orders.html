@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}طلباتي - متجرنا{% endblock %}
+
+{% block content %}
+<div class="orders-section">
+    <div class="container">
+        <h1>طلباتي</h1>
+        
+        {% if orders %}
+            <div class="orders-list">
+                {% for order in orders %}
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div>
+                                <h3>طلب #{{ order._id }}</h3>
+                                <p class="order-date">{{ order._id.generation_time.strftime('%Y-%m-%d %H:%M') }}</p>
+                            </div>
+                            <div class="order-status">
+                                <span class="status-badge status-{{ order.status }}">{{ order.status }}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="order-items">
+                            {% for item in order.items %}
+                                {% set product = product_model.get_by_id(item.product_id) %}
+                                {% if product %}
+                                    <div class="order-item">
+                                        <img src="{{ product.image_url or 'https://via.placeholder.com/60x60' }}" 
+                                             alt="{{ product.name }}" class="order-item-image">
+                                        <div class="order-item-info">
+                                            <h4>{{ product.name }}</h4>
+                                            <p>الكمية: {{ item.quantity }}</p>
+                                        </div>
+                                        <div class="order-item-price">
+                                            {{ "%.2f"|format(product.price * item.quantity) }} ريال
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="order-footer">
+                            <div class="order-total">
+                                المجموع: {{ "%.2f"|format(order.total) }} ريال
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-products">
+                <i class="fas fa-receipt"></i>
+                <h3>لا توجد طلبات</h3>
+                <p>لم تقم بإنشاء أي طلبات بعد</p>
+                <a href="{{ url_for('index') }}" class="btn btn-primary">تسوق الآن</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

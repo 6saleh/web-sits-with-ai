@@ -1,0 +1,129 @@
+ecommerce-project/
+├── config/
+│   ├── database.js
+│   ├── passport.js
+│   └── payment.js
+├── controllers/
+│   ├── admin/
+│   │   ├── adminController.js
+│   │   ├── categoryController.js
+│   │   └── productController.js
+│   ├── authController.js
+│   ├── cartController.js
+│   ├── checkoutController.js
+│   ├── orderController.js
+│   ├── paymentController.js
+│   ├── productController.js
+│   ├── reviewController.js
+│   └── userController.js
+├── middlewares/
+│   ├── adminMiddleware.js
+│   ├── authMiddleware.js
+│   ├── cartMiddleware.js
+│   ├── csrfMiddleware.js
+│   ├── errorMiddleware.js
+│   ├── loggerMiddleware.js
+│   ├── orderMiddleware.js
+│   ├── paymentMiddleware.js
+│   ├── productMiddleware.js
+│   └── uploadMiddleware.js
+├── models/
+│   ├── Address.js
+│   ├── Cart.js
+│   ├── Category.js
+│   ├── Coupon.js
+│   ├── Order.js
+│   ├── Payment.js
+│   ├── Product.js
+│   ├── Review.js
+│   ├── Transaction.js
+│   ├── User.js
+│   └── index.js
+├── public/
+│   ├── css/
+│   │   ├── admin.css
+│   │   └── main.css
+│   ├── images/
+│   ├── js/
+│   │   ├── admin.js
+│   │   ├── cart.js
+│   │   ├── checkout.js
+│   │   └── main.js
+│   └── uploads/
+├── routes/
+│   ├── admin/
+│   │   ├── adminRoutes.js
+│   │   ├── categoryRoutes.js
+│   │   └── productRoutes.js
+│   ├── api/
+│   │   ├── authRoutes.js
+│   │   ├── cartRoutes.js
+│   │   ├── orderRoutes.js
+│   │   └── productRoutes.js
+│   ├── authRoutes.js
+│   ├── cartRoutes.js
+│   ├── checkoutRoutes.js
+│   ├── indexRoutes.js
+│   ├── orderRoutes.js
+│   ├── paymentRoutes.js
+│   ├── productRoutes.js
+│   ├── reviewRoutes.js
+│   └── userRoutes.js
+├── services/
+│   ├── cartService.js
+│   ├── emailService.js
+│   ├── orderService.js
+│   ├── paymentService.js
+│   ├── productService.js
+│   └── userService.js
+├── utils/
+│   ├── apiFeatures.js
+│   ├── appError.js
+│   ├── cloudinary.js
+│   ├── helpers.js
+│   └── validators.js
+├── views/
+│   ├── admin/
+│   │   ├── categories/
+│   │   ├── dashboard.ejs
+│   │   ├── orders/
+│   │   ├── products/
+│   │   └── users/
+│   ├── auth/
+│   │   ├── forgot-password.ejs
+│   │   ├── login.ejs
+│   │   ├── register.ejs
+│   │   └── reset-password.ejs
+│   ├── cart/
+│   │   └── view.ejs
+│   ├── checkout/
+│   │   ├── payment.ejs
+│   │   └── shipping.ejs
+│   ├── errors/
+│   │   ├── 404.ejs
+│   │   └── 500.ejs
+│   ├── orders/
+│   │   ├── list.ejs
+│   │   └── view.ejs
+│   ├── products/
+│   │   ├── detail.ejs
+│   │   └── list.ejs
+│   ├── reviews/
+│   │   └── create.ejs
+│   ├── user/
+│   │   ├── account.ejs
+│   │   ├── addresses.ejs
+│   │   └── orders.ejs
+│   ├── _partials/
+│   │   ├── flash.ejs
+│   │   ├── footer.ejs
+│   │   ├── head.ejs
+│   │   ├── header.ejs
+│   │   ├── navbar.ejs
+│   │   └── scripts.ejs
+│   └── index.ejs
+├── .env
+├── .gitignore
+├── app.js
+├── package.json
+└── README.md

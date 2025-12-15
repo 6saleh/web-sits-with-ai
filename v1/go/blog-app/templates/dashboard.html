@@ -1,0 +1,75 @@
+<!-- templates/dashboard.html - User dashboard template -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}} - Blog App</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="nav-brand"><a href="/">My Blog</a></h1>
+                <div class="nav-links">
+                    <span>Welcome, {{.username}}!</span>
+                    <a href="/" class="btn btn-secondary">View Blog</a>
+                    <form method="POST" action="/logout" style="display: inline;">
+                        <button type="submit" class="btn btn-outline">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="dashboard-header">
+            <h1>Your Dashboard</h1>
+            <a href="/create-post" class="btn btn-primary">Create New Post</a>
+        </div>
+
+        {{if .error}}
+            <div class="error">{{.error}}</div>
+        {{end}}
+
+        {{if .posts}}
+            <div class="posts-table">
+                <h2>Your Posts</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{range .posts}}
+                            <tr>
+                                <td>
+                                    <a href="/post/{{.ID}}" class="post-title">{{.Title}}</a>
+                                </td>
+                                <td>{{.CreatedAt.Format "Jan 2, 2006"}}</td>
+                                <td class="actions">
+                                    <a href="/post/{{.ID}}" class="btn btn-sm btn-secondary">View</a>
+                                    <a href="/edit-post/{{.ID}}" class="btn btn-sm btn-secondary">Edit</a>
+                                    <form method="POST" action="/delete-post/{{.ID}}" style="display: inline;" 
+                                          onsubmit="return confirm('Are you sure you want to delete this post?')">
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {{end}}
+                    </tbody>
+                </table>
+            </div>
+        {{else}}
+            <div class="no-posts">
+                <p>You haven't created any posts yet.</p>
+                <a href="/create-post" class="btn btn-primary">Create Your First Post</a>
+            </div>
+        {{end}}
+    </main>
+</body>
+</html>

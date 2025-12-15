@@ -1,0 +1,129 @@
+<!-- templates/template1.html -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>السيرة الذاتية - {{ name }}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 40px auto;
+            max-width: 800px;
+            line-height: 1.8;
+            color: #333;
+            background: white;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        h1 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 2.4em;
+        }
+        .title {
+            color: #7f8c8d;
+            font-size: 1.3em;
+            margin: 5px 0;
+        }
+        .contact {
+            margin: 10px 0;
+            color: #555;
+            font-size: 0.95em;
+        }
+        section {
+            margin: 25px 0;
+        }
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px dashed #bdc3c7;
+            padding-bottom: 8px;
+            font-size: 1.4em;
+        }
+        ul {
+            padding-right: 20px;
+            margin: 10px 0;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .actions {
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+        .actions a {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 0 10px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .actions a.print {
+            background-color: #27ae60;
+        }
+        .actions a:hover {
+            opacity: 0.9;
+        }
+        @media print {
+            .actions { display: none; }
+            body { margin: 0; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{ name }}</h1>
+        <div class="title">{{ title }}</div>
+        <div class="contact">
+            📧 {{ email }} | 📞 {{ phone }} | 📍 {{ address }}
+        </div>
+    </div>
+
+    {% if summary %}
+    <section>
+        <h2>ملخص مهني</h2>
+        <p>{{ summary }}</p>
+    </section>
+    {% endif %}
+
+    <section>
+        <h2>الخبرة العملية</h2>
+        <ul>
+            {% for exp in experience if exp.strip() %}
+                <li>{{ exp }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section>
+        <h2>التعليم</h2>
+        <ul>
+            {% for edu in education if edu.strip() %}
+                <li>{{ edu }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section>
+        <h2>المهارات</h2>
+        <ul>
+            {% for skill in skills if skill.strip() %}
+                <li>{{ skill.strip() }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <div class="actions">
+        <a href="javascript:window.print()" class="print">🖨️ طباعة / حفظ كـ PDF</a>
+        <a href="{{ url_for('download_pdf', **request.args) }}" class="download">💾 تحميل كـ PDF</a>
+        <a href="{{ url_for('form') }}">🔄 تعديل البيانات</a>
+    </div>
+</body>
+</html>

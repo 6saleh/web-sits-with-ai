@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}} - Blog App</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="nav-brand"><a href="/">My Blog</a></h1>
+                <div class="nav-links">
+                    {{if .isLoggedIn}}
+                        <span>Welcome, {{.username}}!</span>
+                        <a href="/dashboard" class="btn btn-secondary">Dashboard</a>
+                        <form method="POST" action="/logout" style="display: inline;">
+                            <button type="submit" class="btn btn-outline">Logout</button>
+                        </form>
+                    {{else}}
+                        <a href="/login" class="btn btn-secondary">Login</a>
+                        <a href="/signup" class="btn btn-primary">Sign Up</a>
+                    {{end}}
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        <h1>Latest Blog Posts</h1>
+        
+        {{if .error}}
+            <div class="error">{{.error}}</div>
+        {{end}}
+        {{if .posts}}
+            <div class="posts-grid">
+                {{range .posts}}
+                    <article class="post-card">
+                        <h2><a href="/post/{{.ID}}">{{.Title}}</a></h2>
+                        <div class="post-meta">
+                            <span class="author">By {{.User.Username}}</span>
+                            <span class="date">{{.CreatedAt.Format "January 2, 2006"}}</span>
+                        </div>
+                          <a href="/post/{{.ID}}" class="read-more">Read More</a>
+                    </article>
+                {{end}}
+            </div>
+        {{else}}
+            <div class="no-posts">
+                <p>No blog posts yet. Be the first to create one!</p>
+                {{if .isLoggedIn}}
+                    <a href="/create-post" class="btn btn-primary">Create Your First Post</a>
+                {{else}}
+                    <a href="/signup" class="btn btn-primary">Sign Up to Create Posts</a>
+                {{end}}
+            </div>
+        {{end}}
+    </main>
+</body>
+</html>

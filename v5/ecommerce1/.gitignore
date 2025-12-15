@@ -1,0 +1,24 @@
+# Flask
+venv/
+__pycache__/
+.env
+
+# Vue.js
+node_modules/
+dist/
+.env.local
+.env.*.local
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# IDE specific
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Misc
+*.zip

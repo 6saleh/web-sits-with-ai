@@ -1,0 +1,28 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    header.header
+      nav.nav
+        .container
+          .nav-brand
+            a(href="/") Project Blog
+          ul.nav-links
+            li
+              a(href="/") Home
+            li
+              a(href="/about") About
+            li
+              a(href="/create") Create Post
+    
+    main.main
+      .container
+        block content
+    
+    footer.footer
+      .container
+        p &copy; 2024 Project Blog. All rights reserved.

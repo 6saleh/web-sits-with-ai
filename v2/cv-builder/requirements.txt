@@ -1,0 +1,4 @@
+Flask
+Flask-WTF           # للنماذج (اختياري لاحقًا)
+WeasyPrint          # لتحويل HTML إلى PDF
+Jinja2

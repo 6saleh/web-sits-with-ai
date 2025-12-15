@@ -1,0 +1,7 @@
+# الملفات التي لن تدخل في بناء صور Docker
+node_modules
+frontend/node_modules
+**/dist
+.git
+.env
+.DS_Store

@@ -1,0 +1,139 @@
+<%- include('../_partials/head', { title: product.name }) %>
+<%- include('../_partials/navbar') %>
+
+<div class="container my-5">
+  <div class="row">
+    <div class="col-md-6">
+      <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <% product.images.forEach((image, index) => { %>
+            <div class="carousel-item <%= index === 0 ? 'active' : '' %>">
+              <img src="/uploads/<%= image.url %>" class="d-block w-100" alt="<%= product.name %>">
+            </div>
+          <% }); %>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <h1><%= product.name %></h1>
+      <div class="mb-3">
+        <% for (let i = 1; i <= 5; i++) { %>
+          <i class="bi bi-star<%= i <= product.ratingsAverage ? '-fill' : '' %> text-warning"></i>
+        <% } %>
+        <span class="ms-2"><%= product.ratingsAverage.toFixed(1) %> (<%= product.ratingsQuantity %> reviews)</span>
+      </div>
+      <h3 class="text-primary mb-4">$<%= product.price.toFixed(2) %></h3>
+      
+      <p><%= product.description %></p>
+      
+      <div class="d-flex align-items-center mb-4">
+        <div class="me-3">
+          <label for="quantity" class="form-label">Quantity</label>
+          <input type="number" class="form-control" id="quantity" value="1" min="1" max="<%= product.stock %>" style="width: 80px;">
+        </div>
+        <div>
+          <p class="mb-0"><%= product.stock %> in stock</p>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary btn-lg" id="addToCartBtn">
+          <i class="bi bi-cart-plus"></i> Add to Cart
+        </button>
+        <button class="btn btn-outline-secondary btn-lg" id="addToWishlistBtn">
+          <i class="bi bi-heart"></i> Wishlist
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-5">
+    <div class="col-12">
+      <h3>Product Reviews</h3>
+      <% if (product.reviews && product.reviews.length > 0) { %>
+        <% product.reviews.forEach(review => { %>
+          <div class="card mb-3">
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <h5 class="card-title"><%= review.user.firstName %> <%= review.user.lastName %></h5>
+                  <div class="mb-2">
+                    <% for (let i = 1; i <= 5; i++) { %>
+                      <i class="bi bi-star<%= i <= review.rating ? '-fill' : '' %> text-warning"></i>
+                    <% } %>
+                  </div>
+                </div>
+                <small class="text-muted"><%= new Date(review.createdAt).toLocaleDateString() %></small>
+              </div>
+              <p class="card-text"><%= review.comment %></p>
+            </div>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <p>No reviews yet. Be the first to review this product!</p>
+      <% } %>
+
+      <% if (isAuthenticated) { %>
+        <div class="card mt-4">
+          <div class="card-body">
+            <h5 class="card-title">Write a Review</h5>
+            <form action="/products/<%= product._id %>/reviews" method="POST">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <div class="mb-3">
+                <label for="rating" class="form-label">Rating</label>
+                <select class="form-select" id="rating" name="rating" required>
+                  <option value="5">5 - Excellent</option>
+                  <option value="4">4 - Good</option>
+                  <option value="3">3 - Average</option>
+                  <option value="2">2 - Poor</option>
+                  <option value="1">1 - Terrible</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="comment" class="form-label">Review</label>
+                <textarea class="form-control" id="comment" name="comment" rows="3" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Submit Review</button>
+            </form>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('addToCartBtn').addEventListener('click', async () => {
+    const quantity = document.getElementById('quantity').value;
+    try {
+      const response = await fetch('/cart/add', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': '<%= csrfToken %>'
+        },
+        body: JSON.stringify({
+          productId: '<%= product._id %>',
+          quantity: parseInt(quantity)
+        })
+      });
+      
+      if (response.ok) {
+        alert('Product added to cart successfully!');
+      } else {
+        const error = await response.json();
+        alert(error.message || 'Failed to add to cart');
+      }
+    } catch (err) {
+      alert('An error occurred. Please try again.');
+    }
+  });
+</script>
+
+<%- include('../_partials/footer') %>

@@ -1,0 +1,66 @@
+<%- include('../_partials/header') %>
+
+<div class="container my-5">
+  <h1 class="mb-4">Your Shopping Cart</h1>
+  
+  <% if (cart && cart.items.length > 0) { %>
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% cart.items.forEach(item => { %>
+            <tr>
+              <td>
+                <img src="/uploads/<%= item.product.image %>" alt="<%= item.product.name %>" width="50" class="mr-3">
+                <%= item.product.name %>
+              </td>
+              <td>$<%= item.product.price.toFixed(2) %></td>
+              <td>
+                <form action="/cart/update" method="POST" class="d-inline">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="itemId" value="<%= item._id %>">
+                  <input type="number" name="quantity" value="<%= item.quantity %>" min="1" class="form-control form-control-sm" style="width: 70px;" onchange="this.form.submit()">
+                </form>
+              </td>
+              <td>$<%= (item.product.price * item.quantity).toFixed(2) %></td>
+              <td>
+                <form action="/cart/remove/<%= item._id %>" method="POST" class="d-inline">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" class="text-right"><strong>Total:</strong></td>
+            <td colspan="2">$<%= cart.totalPrice.toFixed(2) %></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    
+    <div class="text-right">
+      <form action="/cart/clear" method="POST" class="d-inline mr-2">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit" class="btn btn-secondary">Clear Cart</button>
+      </form>
+      <a href="/checkout" class="btn btn-primary">Proceed to Checkout</a>
+    </div>
+  <% } else { %>
+    <div class="alert alert-info">
+      Your cart is empty. <a href="/products">Browse products</a> to add items.
+    </div>
+  <% } %>
+</div>
+
+<%- include('../_partials/footer') %>

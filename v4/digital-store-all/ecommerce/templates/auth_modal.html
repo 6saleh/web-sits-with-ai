@@ -1,0 +1,131 @@
+<div class="modal-content auth-modal">
+    <button class="modal-close" onclick="this.closest('.modal').classList.remove('show')">
+        <i class="fas fa-times"></i>
+    </button>
+    
+    <div class="auth-modal-header">
+        <h2>مرحباً بك في متجرنا</h2>
+        <p>سجل دخولك أو أنشئ حساباً جديداً</p>
+    </div>
+    
+    <div class="auth-modal-body">
+        <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchTab('login')">تسجيل الدخول</button>
+            <button class="auth-tab" onclick="switchTab('register')">إنشاء حساب</button>
+        </div>
+        
+        <div class="auth-forms">
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form active">
+                <form method="POST" action="{{ url_for('login') }}">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope input-group-icon"></i>
+                            <input type="email" name="email" class="form-control" 
+                                   placeholder="أدخل بريدك الإلكتروني" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock input-group-icon"></i>
+                            <input type="password" name="password" class="form-control" 
+                                   placeholder="أدخل كلمة المرور" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-check">
+                        <input type="checkbox" id="modal-remember" class="form-check-input">
+                        <label for="modal-remember" class="form-check-label">تذكرني</label>
+                    </div>
+                    
+                    <div class="forgot-password">
+                        <a href="#">نسيت كلمة المرور؟</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i>
+                        تسجيل الدخول
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Register Form -->
+            <div id="register-form" class="auth-form">
+                <form method="POST" action="{{ url_for('register') }}">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <div class="input-group">
+                            <i class="fas fa-user input-group-icon"></i>
+                            <input type="text" name="name" class="form-control" 
+                                   placeholder="أدخل اسمك الكامل" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <div class="input-group">
+                            <i class="fas fa-envelope input-group-icon"></i>
+                            <input type="email" name="email" class="form-control" 
+                                   placeholder="أدخل بريدك الإلكتروني" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock input-group-icon"></i>
+                            <input type="password" name="password" class="form-control" 
+                                   placeholder="أنشئ كلمة مرور قوية" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-check">
+                        <input type="checkbox" id="modal-terms" class="form-check-input" required>
+                        <label for="modal-terms" class="form-check-label">
+                            أوافق على <a href="#">الشروط والأحكام</a>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        إنشاء حساب
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="social-login">
+            <p>أو استخدم</p>
+            <div class="social-buttons">
+                <a href="#" class="social-btn" title="جوجل">
+                    <i class="fab fa-google"></i>
+                </a>
+                <a href="#" class="social-btn" title="فيسبوك">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-btn" title="تويتر">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function switchTab(tabName) {
+    // Update tabs
+    document.querySelectorAll('.auth-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Update forms
+    document.querySelectorAll('.auth-form').forEach(form => {
+        form.classList.remove('active');
+    });
+    document.getElementById(tabName + '-form').classList.add('active');
+}
+</script>

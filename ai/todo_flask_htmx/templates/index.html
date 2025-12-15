@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <h1>My Todo List</h1>
+    <p>Stay organized and productive</p>
+</div>
+
+<div class="content">
+    <form class="add-todo-form" hx-post="/add-todo" hx-target="#todo-list" hx-swap="beforeend" hx-on::after-request="this.reset()">
+        <input type="text" name="todo_text" class="todo-input" placeholder="What needs to be done?" required>
+        <button type="submit" class="add-btn">
+            <span class="htmx-indicator loading"></span>
+            Add Todo
+        </button>
+    </form>
+    
+    <ul id="todo-list" class="todo-list">
+        {% for todo in todos %}
+            {% include 'todo_item.html' %}
+        {% endfor %}
+    </ul>
+    
+    <div hx-get="/todo-stats" hx-trigger="load, todoChanged from:body" hx-swap="innerHTML">
+        {% include 'stats.html' %}
+    </div>
+</div>
+{% endblock %}

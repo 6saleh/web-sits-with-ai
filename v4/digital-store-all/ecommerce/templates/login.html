@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}تسجيل الدخول - متجرنا{% endblock %}
+
+{% block content %}
+<div class="auth-section">
+    <div class="container">
+        <div class="form-container">
+            <div class="auth-header">
+                <h1>مرحباً بعودتك</h1>
+                <p>سجل دخولك لمتابعة تسوقك</p>
+            </div>
+            
+            <form method="POST">
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope input-group-icon"></i>
+                        <input type="email" name="email" id="email" class="form-control" 
+                               placeholder="أدخل بريدك الإلكتروني" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock input-group-icon"></i>
+                        <input type="password" name="password" id="password" class="form-control" 
+                               placeholder="أدخل كلمة المرور" required>
+                    </div>
+                </div>
+                
+                <div class="form-check">
+                    <input type="checkbox" id="remember" class="form-check-input">
+                    <label for="remember" class="form-check-label">تذكرني</label>
+                </div>
+                
+                <div class="forgot-password">
+                    <a href="#">نسيت كلمة المرور؟</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </button>
+            </form>
+            
+            <div class="social-login">
+                <p>أو سجل الدخول باستخدام</p>
+                <div class="social-buttons">
+                    <a href="#" class="social-btn" title="جوجل">
+                        <i class="fab fa-google"></i>
+                    </a>
+                    <a href="#" class="social-btn" title="فيسبوك">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-btn" title="تويتر">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="auth-links">
+                <p>ليس لديك حساب؟</p>
+                <a href="{{ url_for('register') }}" class="btn-link">إنشاء حساب جديد</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

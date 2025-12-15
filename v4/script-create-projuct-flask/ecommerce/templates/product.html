@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - متجرنا{% endblock %}
+
+{% block content %}
+<div class="product-detail-section">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('index') }}">الرئيسية</a></li>
+                <li class="breadcrumb-item"><a href="#">{{ product.category }}</a></li>
+                <li class="breadcrumb-item active">{{ product.name }}</li>
+            </ol>
+        </nav>
+
+        <div class="product-detail-container">
+            <div class="product-images">
+                <div class="main-image">
+                    <img src="{{ product.image_url or 'https://via.placeholder.com/600x600' }}" 
+                         alt="{{ product.name }}" id="mainProductImage">
+                </div>
+                <div class="thumbnail-images">
+                    <img src="{{ product.image_url or 'https://via.placeholder.com/100x100' }}" 
+                         alt="{{ product.name }}" class="thumbnail active">
+                    <img src="https://via.placeholder.com/100x100" alt="{{ product.name }}" class="thumbnail">
+                    <img src="https://via.placeholder.com/100x100" alt="{{ product.name }}" class="thumbnail">
+                    <img src="https://via.placeholder.com/100x100" alt="{{ product.name }}" class="thumbnail">
+                </div>
+            </div>
+
+            <div class="product-info">
+                <h1>{{ product.name }}</h1>
+                
+                <div class="product-meta">
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(24 تقييم)</span>
+                    </div>
+                    <div class="product-category">
+                        <i class="fas fa-tag"></i> {{ product.category }}
+                    </div>
+                </div>
+
+                <div class="product-price">
+                    {{ "%.2f"|format(product.price) }} 
+                    <span class="currency">ريال</span>
+                    {% if product.old_price %}
+                        <span class="old-price">{{ "%.2f"|format(product.old_price) }} ريال</span>
+                        <span class="discount">وفر {{ "%.2f"|format(product.old_price - product.price) }} ريال</span>
+                    {% endif %}
+                </div>
+
+                <div class="product-description">
+                    <h3>وصف المنتج</h3>
+                    <p>{{ product.description }}</p>
+                </div>
+
+                <div class="product-actions">
+                    <div class="quantity-selector">
+                        <label>الكمية:</label>
+                        <div class="quantity-controls">
+                            <button type="button" id="decreaseQty">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button type="button" id="increaseQty">+</button>
+                        </div>
+                    </div>
+
+                    {% if current_user and current_user.is_authenticated %}
+                        <form method="POST" action="{{ url_for('add_to_cart') }}" id="addToCartForm">
+                            <input type="hidden" name="product_id" value="{{ product._id }}">
+                            <input type="hidden" name="quantity" id="cartQuantity" value="1">
+                            <button type="submit" class="btn btn-lg btn-primary">
+                                <i class="fas fa-shopping-cart"></i>
+                                أضف إلى السلة
+                            </button>
+                        </form>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-lg btn-primary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            سجل دخولك للشراء
+                        </a>
+                    {% endif %}
+
+                    <button class="btn btn-lg btn-outline">
+                        <i class="far fa-heart"></i>
+                        أضف للمفضلة
+                    </button>
+                </div>
+
+                <div class="product-features">
+                    <h3>مميزات المنتج</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> شحن مجاني للطلبات فوق 200 ريال</li>
+                        <li><i class="fas fa-check-circle"></i> إرجاع مجاني خلال 14 يوم</li>
+                        <li><i class="fas fa-check-circle"></i> ضمان الجودة الأصلية</li>
+                        <li><i class="fas fa-check-circle"></i> دعم فني على مدار الساعة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-tabs">
+            <div class="tabs-header">
+                <button class="tab-btn active" data-tab="description">الوصف</button>
+                <button class="tab-btn" data-tab="specs">المواصفات</button>
+                <button class="tab-btn" data-tab="reviews">التقييمات</button>
+            </div>
+            
+            <div class="tabs-content">
+                <div class="tab-pane active" id="description">
+                    <h3>وصف المنتج</h3>
+                    <p>{{ product.description }}</p>
+                    <p>هذا المنتج مصنوع من أجود المواد ويلبي جميع معايير الجودة العالمية. يتميز بتصميم عصري وألوان جذابة تناسب جميع الأذواق.</p>
+                </div>
+                
+                <div class="tab-pane" id="specs">
+                    <h3>المواصفات الفنية</h3>
+                    <table class="specs-table">
+                        <tr>
+                            <td>النوع</td>
+                            <td>{{ product.category }}</td>
+                        </tr>
+                        <tr>
+                            <td>الماركة</td>
+                            <td>ماركة عالمية</td>
+                        </tr>
+                        <tr>
+                            <td>الضمان</td>
+                            <td>سنتان</td>
+                        </tr>
+                        <tr>
+                            <td>بلد المنشأ</td>
+                            <td>الصين</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="tab-pane" id="reviews">
+                    <h3>تقييمات العملاء</h3>
+                    <div class="reviews-summary">
+                        <div class="average-rating">
+                            <div class="rating-number">4.5</div>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <div class="rating-count">24 تقييم</div>
+                        </div>
+                        <div class="rating-bars">
+                            <div class="rating-bar">
+                                <span>5 نجوم</span>
+                                <div class="bar">
+                                    <div class="fill" style="width: 70%"></div>
+                                </div>
+                                <span>70%</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>4 نجوم</span>
+                                <div class="bar">
+                                    <div class="fill" style="width: 20%"></div>
+                                </div>
+                                <span>20%</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>3 نجوم</span>
+                                <div class="bar">
+                                    <div class="fill" style="width: 5%"></div>
+                                </div>
+                                <span>5%</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>نجمتان</span>
+                                <div class="bar">
+                                    <div class="fill" style="width: 3%"></div>
+                                </div>
+                                <span>3%</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>نجمة</span>
+                                <div class="bar">
+                                    <div class="fill" style="width: 2%"></div>
+                                </div>
+                                <span>2%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="reviews-list">
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-name">أحمد محمد</div>
+                                    <div class="review-date">15 أكتوبر 2023</div>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="review-content">
+                                منتج رائع جداً وجودته ممتازة، أنصح به بشدة
+                            </div>
+                        </div>
+                        
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-name">فاطمة علي</div>
+                                    <div class="review-date">10 أكتوبر 2023</div>
+                                </div>
+                                <div class="review-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
+                            <div class="review-content">
+                                جيد ولكن يمكن تحسين التغليف
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="related-products">
+            <h2>منتجات مشابهة</h2>
+            <div class="products-grid">
+                {% for product in related_products %}
+                    <div class="product-card">
+                        <img src="{{ product.image_url or 'https://via.placeholder.com/280x220' }}" 
+                             alt="{{ product.name }}" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-name">{{ product.name }}</h3>
+                            <p class="product-price">{{ "%.2f"|format(product.price) }} ريال</p>
+                            <a href="{{ url_for('product_detail', product_id=product._id) }}" class="btn btn-outline">عرض التفاصيل</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
